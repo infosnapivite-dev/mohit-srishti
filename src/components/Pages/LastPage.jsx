@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MapPin } from 'lucide-react';
+import { MapPin, Instagram } from 'lucide-react';
 import lastPageBg from '../../assets/page 7.webp';
 
 export default function LastPage() {
@@ -153,6 +153,34 @@ export default function LastPage() {
           </span>
         </motion.a>
       </div>
+
+      {/* Snapivite Instagram Link (Positioned in open space above the center flowers) */}
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-x-0 z-20 flex justify-center items-center pointer-events-auto select-none"
+        style={{ top: '71.5%' }}
+      >
+        <motion.a
+          href="https://www.instagram.com/snapivite"
+          target="_blank"
+          rel="noopener noreferrer"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="group cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors duration-200"
+          title="Visit Snapivite on Instagram"
+        >
+          <Instagram
+            className="w-[12px] h-[12px] sm:w-[13px] sm:h-[13px] text-[#2d3319] group-hover:text-[#9a7b3e] transition-colors duration-200 shrink-0 -translate-y-[1px]"
+            strokeWidth={1.9}
+          />
+          <span className="font-['Cinzel',serif] text-[9.5px] sm:text-[10.5px] font-medium tracking-[0.2em] text-[#2d3319] group-hover:text-[#9a7b3e] transition-colors duration-200 uppercase leading-none select-none translate-y-[0.5px]">
+            Snapivite
+          </span>
+        </motion.a>
+      </motion.div>
     </section>
   );
 }
