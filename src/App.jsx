@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Volume2, VolumeX } from 'lucide-react';
 import IPhoneFrame from './components/Chassis/IPhoneFrame';
 import EnvelopeOpening from './components/Envelope/EnvelopeOpening';
 import HomePage from './components/Pages/HomePage';
@@ -11,44 +10,31 @@ import EventsPage from './components/Pages/EventsPage';
 import WardrobePage from './components/Pages/WardrobePage';
 import RsvpPage from './components/Pages/RsvpPage';
 import LastPage from './components/Pages/LastPage';
-import haldiFullBg from './assets/haldi page.webp';
-import sangeetFullBg from './assets/sangeet page.webp';
-import pherasFullBg from './assets/pheras.webp';
-import receptionFullBg from './assets/reception.webp';
-import familyBg from './assets/family details page.webp';
-import eventsBg from './assets/5-events page.webp';
-import wardrobe1 from './assets/wardrobe images/1.jpg.webp';
-import wardrobe2 from './assets/wardrobe images/2.jpg.webp';
-import wardrobe3 from './assets/wardrobe images/3.jpg.webp';
-import wardrobe4 from './assets/wardrobe images/4.jpg.webp';
-import wardrobe5 from './assets/wardrobe images/5.jpg.webp';
-import qaafiranaSong from './assets/Qaafirana.mpeg';
+import page2Bg from './assets/page 2.webp';
+import page3Bg from './assets/page 3.webp';
+import page4Bg from './assets/page 4.webp';
+import page5Bg from './assets/page 5.webp';
+import page6Bg from './assets/page 6.webp';
+import page7Bg from './assets/page 7.webp';
 import { preloadImages } from './utils/imagePreloader';
 import './styles/iphone-mockup.css';
 
 export default function App() {
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
   const [isOpeningStarted, setIsOpeningStarted] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isVideoReady, setIsVideoReady] = useState(false);
   const scrollContainerRef = useRef(null);
   const lenisRef = useRef(null);
-  const audioRef = useRef(null);
 
-  // Silently preload event modal, wardrobe carousel, and detail backgrounds in the background on initial load
+  // Silently preload all page backgrounds in the background on initial load
   useEffect(() => {
     preloadImages([
-      eventsBg,
-      haldiFullBg,
-      sangeetFullBg,
-      pherasFullBg,
-      receptionFullBg,
-      familyBg,
-      wardrobe1,
-      wardrobe2,
-      wardrobe3,
-      wardrobe4,
-      wardrobe5,
+      page2Bg,
+      page3Bg,
+      page4Bg,
+      page5Bg,
+      page6Bg,
+      page7Bg,
     ]);
   }, []);
 
@@ -90,79 +76,18 @@ export default function App() {
 
   const handleReplayEnvelope = () => {
     setIsOpeningStarted(false);
+    setIsVideoReady(false);
     setIsEnvelopeOpen(false);
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = 0;
     }
   };
 
-  const startAudio = () => {
-    if (audioRef.current) {
-      audioRef.current.play().then(() => {
-        setIsPlaying(true);
-      }).catch((err) => {
-        console.log("Audio playback waiting for interaction:", err);
-      });
-    }
-  };
-
-  const toggleMute = () => {
-    if (!audioRef.current) return;
-    if (!isPlaying) {
-      audioRef.current.muted = false;
-      audioRef.current.play().then(() => {
-        setIsPlaying(true);
-        setIsMuted(false);
-      }).catch(() => { });
-      return;
-    }
-    const nextMuted = !isMuted;
-    audioRef.current.muted = nextMuted;
-    setIsMuted(nextMuted);
-  };
-
   return (
     <div className="desktop-viewport-container">
-      {/* Background Wedding Music Player (Looping until website/browser closed) */}
-      <audio
-        ref={audioRef}
-        src={qaafiranaSong}
-        loop
-        preload="auto"
-      />
-
       <IPhoneFrame>
         <div id="phone-screen-viewport" className="relative w-full h-full bg-[#f4ece1] overflow-hidden">
-          {/* Top Left Floating Music Mute/Unmute Toggle Button */}
-          <AnimatePresence>
-            {isOpeningStarted && (
-              <motion.button
-                key="music-toggle-btn"
-                initial={{ opacity: 0, scale: 0.7 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.7 }}
-                transition={{ duration: 0.35, ease: 'easeOut' }}
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.92 }}
-                onClick={toggleMute}
-                aria-label={isMuted ? "Unmute background music" : "Mute background music"}
-                title={isMuted ? "Unmute Music (Qaafirana)" : "Mute Music"}
-                style={{
-                  top: 'max(14px, env(safe-area-inset-top, 14px))',
-                  left: 'max(14px, env(safe-area-inset-left, 14px))',
-                }}
-                className="absolute z-40 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-[#fbf8f2]/85 backdrop-blur-md border border-[#c5a059]/60 shadow-lg text-[#183654] hover:bg-[#fbf8f2] hover:border-[#916a3c] hover:text-[#916a3c] transition-all duration-200 cursor-pointer pointer-events-auto"
-              >
-                {isMuted ? (
-                  <VolumeX className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#786f77]" strokeWidth={2.2} />
-                ) : (
-                  <Volume2 className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#183654]" strokeWidth={2.2} />
-                )}
-              </motion.button>
-            )}
-          </AnimatePresence>
-
-          {/* Continuous Scrolling Wedding Website (Pages 2 through 8) */}
+          {/* Continuous Scrolling Wedding Website (Pages 1 through 7) */}
           <main
             id="mockup-scroll-container"
             ref={scrollContainerRef}
@@ -171,25 +96,28 @@ export default function App() {
           >
             {/* Continuous Page Sections Stack (Zero crop, exact aspect ratio matching mobile screens) */}
             <div className="w-full flex flex-col bg-[#f4ece1]">
-              {/* Page 2: Home Page (Taj Mussoorie Video & Couple) */}
-              <HomePage isEnvelopeOpen={isEnvelopeOpen} isOpeningStarted={isOpeningStarted} />
+              {/* Page 1: page 1.webm */}
+              <HomePage
+                isVideoReady={isVideoReady || isEnvelopeOpen}
+                isOpeningStarted={isOpeningStarted}
+              />
 
-              {/* Page 3: Couple & Family Details */}
+              {/* Page 2: page 2.webp */}
               <CouplePage />
 
-              {/* Page 4: Countdown to January 18, 2027 */}
+              {/* Page 3: page 3.webp */}
               <CountdownPage />
 
-              {/* Page 5: The Celebrations (Haldi, Sangeet, Pheras, Reception) */}
+              {/* Page 4: page 4.webp */}
               <EventsPage />
 
-              {/* Page 6: Wardrobe Planner Lookbook */}
+              {/* Page 5: page 5.webp */}
               <WardrobePage />
 
-              {/* Page 7: RSVP & Plan Your Journey */}
+              {/* Page 6: page 6.webp */}
               <RsvpPage />
 
-              {/* Page 8: Last Page / Closing Sunset Terrace */}
+              {/* Page 7: page 7.webp */}
               <LastPage
                 onScrollToTop={handleScrollToTop}
                 onReplayEnvelope={handleReplayEnvelope}
@@ -213,10 +141,8 @@ export default function App() {
                 }}
               >
                 <EnvelopeOpening
-                  onOpenStart={() => {
-                    setIsOpeningStarted(true);
-                    startAudio();
-                  }}
+                  onOpenStart={() => setIsOpeningStarted(true)}
+                  onVideoStart={() => setIsVideoReady(true)}
                   onOpenComplete={() => setIsEnvelopeOpen(true)}
                 />
               </motion.div>

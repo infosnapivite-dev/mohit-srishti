@@ -1,216 +1,206 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import rsvpBg from '../../assets/7-rsvp page.webp';
-import deviderImg from '../../assets/devider.webp';
-import FamilyModal from '../Modals/FamilyModal';
-import TravelModal from '../Modals/TravelModal';
+import warmRegardsBg from '../../assets/page 6.webp';
+
+const Diamond = ({ className = 'my-1.5' }) => (
+  <span
+    className={`block text-[#9a7b3e] leading-none text-center ${className}`}
+    style={{ fontSize: 'clamp(6px, 1.7cqi, 8px)' }}
+  >
+    ◆
+  </span>
+);
 
 export default function RsvpPage() {
-  const [showFamilyModal, setShowFamilyModal] = useState(false);
-  const [showTravelModal, setShowTravelModal] = useState(false);
-
   return (
     <section className="relative w-full aspect-[3000/5400] overflow-hidden select-none bg-[#f4ece1] [container-type:inline-size]">
-      {/* Background artwork (signpost and vintage fiat car at bottom) */}
+      {/* Page 6 Background Artwork (Warm Regards) */}
       <img
-        src={rsvpBg}
-        alt="RSVP and Journey Details"
+        src={warmRegardsBg}
+        alt="Mohit & Srishti - Warm Regards"
         className="absolute inset-0 w-full h-full object-fill pointer-events-none gpu-accelerated"
         loading="eager"
       />
 
-      {/* Top Content: RSVP & Plan Your Journey */}
-      <div className="absolute top-[6.5%] inset-x-0 z-20 flex flex-col items-center text-center px-5 desktop-page-overlay pointer-events-auto">
-        {/* RSVP Section */}
+      {/* Main Content Stack */}
+      <div
+        className="absolute inset-x-0 flex flex-col items-center text-center px-3 pointer-events-none"
+        style={{ top: '9.5%' }}
+      >
+        {/* Heading */}
         <motion.h2
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif text-xl sm:text-2xl tracking-[0.2em] text-[#916a3c] font-semibold uppercase mb-2"
+          className="font-cormorant-infant uppercase font-semibold text-[#2d3319] tracking-[0.22em] leading-tight whitespace-nowrap mb-4 sm:mb-5"
+          style={{ fontSize: 'clamp(18px, 5.7cqi, 25px)' }}
         >
-          RSVP
+          Warm Regards
         </motion.h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif text-[11px] sm:text-xs text-[#183654] leading-relaxed max-w-[290px] mb-3"
-        >
-          We warmly invite you to be a part<br />
-          of our wedding celebration<br />
-          and make our special day even more memorable.<br />
-          Your presence would mean so much to us,<br />
-          and we look forward to creating beautiful<br />
-          memories together.
-        </motion.p>
-
-        {/* View Family Details Button */}
-        <motion.button
-          type="button"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.75, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={() => setShowFamilyModal(true)}
-          className="px-6 py-2 sm:px-7 sm:py-2.5 rounded-full border border-[#916a3c]/80 bg-transparent hover:bg-[#916a3c]/10 transition-colors duration-200 cursor-pointer shadow-none mb-3.5"
-        >
-          <span className="font-serif text-[10.5px] sm:text-[11.5px] tracking-[0.2em] text-[#183654] font-medium uppercase select-none flex items-center gap-1.5">
-            <span>✤</span> View Family Details <span>✤</span>
-          </span>
-        </motion.button>
-
-        {/* Divider */}
-        <motion.img
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          src={deviderImg}
-          alt="Divider"
-          className="w-24 sm:w-28 object-contain mb-3.5 pointer-events-none"
-        />
-
-        {/* Plan Your Journey Section */}
-        <motion.h3
+        {/* Upper Two-Column Family Grid */}
+        <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif text-[17px] sm:text-xl tracking-[0.18em] text-[#916a3c] font-semibold uppercase mb-1.5"
+          transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="relative w-full grid grid-cols-[1fr_auto_1fr] items-stretch gap-x-2"
         >
-          Plan Your Journey
-        </motion.h3>
+          {/* Left Column: TAUJI & CHACHA + BHUA & FUFAJI */}
+          <div className="flex flex-col items-center text-center">
+            <Diamond className="mb-1.5" />
+            <h3
+              className="font-cormorant-infant uppercase font-semibold text-[#9a7b3e] tracking-[0.06em] mb-0.5 whitespace-nowrap"
+              style={{ fontSize: 'clamp(10px, 3.05cqi, 12.5px)' }}
+            >
+              Tauji &amp; Chacha
+            </h3>
+            <div
+              className="font-cormorant-infant uppercase font-semibold text-[#2d3319] leading-[1.35] tracking-[0.02em]"
+              style={{ fontSize: 'clamp(8.5px, 2.55cqi, 10.5px)' }}
+            >
+              <p>Pawan - Vidhya</p>
+              <p>Deepak - Manisha</p>
+            </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.75, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif italic text-xs sm:text-[13px] text-[#183654] leading-snug max-w-[270px] mb-3"
-        >
-          Join us in Dehradun for the celebrations<br />
-          of Smriti & Floyd
-        </motion.p>
+            <Diamond className="my-1.5" />
 
-        {/* View Travel Details Button */}
-        <motion.button
-          type="button"
+            <h3
+              className="font-cormorant-infant uppercase font-semibold text-[#9a7b3e] tracking-[0.06em] mb-0.5 whitespace-nowrap"
+              style={{ fontSize: 'clamp(10px, 3.05cqi, 12.5px)' }}
+            >
+              Bhua &amp; Fufaji
+            </h3>
+            <div
+              className="font-cormorant-infant uppercase font-semibold text-[#2d3319] leading-[1.35] tracking-[0.01em]"
+              style={{ fontSize: 'clamp(8.5px, 2.55cqi, 10.5px)' }}
+            >
+              <p className="whitespace-nowrap">Savitri - Lt. Sh. Lal Chand Ji Goyal</p>
+              <p>Bharti - Pankaj Ji Gupta</p>
+            </div>
+          </div>
+
+          {/* Vertical Center Divider Line */}
+          <div className="w-[1px] bg-[#9a7b3e]/45 self-stretch my-6" />
+
+          {/* Right Column: PATERNAL FAMILY */}
+          <div className="flex flex-col items-center text-center">
+            <Diamond className="mb-1.5" />
+            <h3
+              className="font-cormorant-infant uppercase font-semibold text-[#9a7b3e] tracking-[0.06em] mb-0.5 whitespace-nowrap"
+              style={{ fontSize: 'clamp(10px, 3.05cqi, 12.5px)' }}
+            >
+              Paternal Family
+            </h3>
+            <div
+              className="font-cormorant-infant uppercase font-semibold text-[#2d3319] leading-[1.38] tracking-[0.02em]"
+              style={{ fontSize: 'clamp(8.5px, 2.55cqi, 10.5px)' }}
+            >
+              <p>Chandra Prakash - Geeta</p>
+              <p>Lt. Sh. Mahendra Ji - Pushpa</p>
+              <p>Ravi - Vijaya</p>
+              <p>Dilip - Jayshree</p>
+              <p>Dheeraj - Preeti</p>
+              <p>&amp; Jindal Family</p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* COUSINS Section */}
+        <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.75, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={() => setShowTravelModal(true)}
-          className="px-6 py-2 sm:px-7 sm:py-2.5 rounded-full border border-[#916a3c]/80 bg-transparent hover:bg-[#916a3c]/10 transition-colors duration-200 cursor-pointer shadow-none"
+          transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col items-center text-center mt-2 sm:mt-3"
         >
-          <span className="font-serif text-[10.5px] sm:text-[11.5px] tracking-[0.2em] text-[#183654] font-medium uppercase select-none flex items-center gap-1.5">
-            <span>✤</span> View Travel Details <span>✤</span>
-          </span>
-        </motion.button>
+          <Diamond className="my-1.5" />
+          <h3
+            className="font-cormorant-infant uppercase font-semibold text-[#9a7b3e] tracking-[0.08em] mb-0.5"
+            style={{ fontSize: 'clamp(10px, 3.05cqi, 12.5px)' }}
+          >
+            Cousins
+          </h3>
+          <div
+            className="font-cormorant-infant uppercase font-semibold text-[#2d3319] leading-[1.35] tracking-[0.03em]"
+            style={{ fontSize: 'clamp(8.5px, 2.55cqi, 10.5px)' }}
+          >
+            <p>Aditi • Priyanshi</p>
+            <p>Priyanshu • Prachi</p>
+            <p>Aditya • Cheshta • Nehal</p>
+          </div>
+        </motion.div>
+
+        {/* NANIHAL FAMILY Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.75, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full flex flex-col items-center text-center mt-2 sm:mt-3"
+        >
+          <Diamond className="my-1.5" />
+          <h3
+            className="font-cormorant-infant uppercase font-semibold text-[#9a7b3e] tracking-[0.08em] mb-1.5"
+            style={{ fontSize: 'clamp(10px, 3.05cqi, 12.5px)' }}
+          >
+            Nanihal Family
+          </h3>
+
+          <div className="w-full grid grid-cols-[1fr_auto_1fr] items-stretch gap-x-2">
+            {/* Left Nanihal */}
+            <div
+              className="font-cormorant-infant uppercase font-semibold text-[#2d3319] leading-[1.38] tracking-[0.015em] flex flex-col items-center text-center"
+              style={{ fontSize: 'clamp(8.2px, 2.45cqi, 10.2px)' }}
+            >
+              <p>Sh. Navin Chandra Ji &amp;</p>
+              <p>Lt. Smt. Kalawati Devi</p>
+              <p>Sushil Ji - Usha</p>
+              <p>Lt. Sh. Pawan Ji - Alka</p>
+              <p className="whitespace-nowrap">Harshul • Jatin • Ekta • Manav</p>
+            </div>
+
+            {/* Vertical Divider */}
+            <div className="w-[1px] bg-[#9a7b3e]/45 self-stretch my-1" />
+
+            {/* Right Nanihal */}
+            <div
+              className="font-cormorant-infant uppercase font-semibold text-[#2d3319] leading-[1.38] tracking-[0.015em] flex flex-col items-center text-center"
+              style={{ fontSize: 'clamp(8.2px, 2.45cqi, 10.2px)' }}
+            >
+              <p>Praveen Ji, Ashok Ji,</p>
+              <p>Chandra Prakash Ji, Sunil Ji,</p>
+              <p>Mukesh Ji, Kiran Ji, Tarun Ji</p>
+              <p>Pradeep Ji, Saurabh Ji, Shubham Ji</p>
+              <p className="whitespace-nowrap">&amp; Singhal Family (Barmer &amp; Gunga)</p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* COMPANY NAME Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.75, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col items-center text-center mt-2 sm:mt-3"
+        >
+          <Diamond className="my-1.5" />
+          <h3
+            className="font-cormorant-infant uppercase font-semibold text-[#9a7b3e] tracking-[0.08em] mb-0.5"
+            style={{ fontSize: 'clamp(10px, 3.05cqi, 12.5px)' }}
+          >
+            Company Name
+          </h3>
+          <p
+            className="font-cormorant-infant uppercase font-semibold text-[#2d3319] leading-tight tracking-[0.03em]"
+            style={{ fontSize: 'clamp(8.5px, 2.6cqi, 10.8px)' }}
+          >
+            Hitech Sweet Water Tech Pvt. Ltd.
+          </p>
+        </motion.div>
       </div>
-
-      {/* Wooden Signpost Clickable Hit Area */}
-      <div
-        className="absolute left-[5%] top-[58%] w-[35%] h-[24%] z-10 cursor-pointer pointer-events-auto"
-        title="Click to view travel guide"
-        onClick={() => setShowTravelModal(true)}
-      />
-
-      {/* Wooden Signpost Directional Arrows Overlay */}
-      <div
-        className="absolute inset-0 z-10 pointer-events-none"
-      >
-        {/* Sign 1: GETTING THERE */}
-        <div
-          className="absolute left-[12.4%] w-[18.4%] h-[2.4%] text-center flex items-center justify-center select-none pointer-events-auto cursor-pointer"
-          style={{ top: '61.85%', transform: 'translateY(-6px) rotate(-5deg)' }}
-          title="Click to view travel guide"
-          onClick={() => setShowTravelModal(true)}
-        >
-          <span
-            className="font-['Cinzel',serif] font-semibold text-[#15375d] tracking-[0.06em] block whitespace-nowrap"
-            style={{ fontSize: 'clamp(7px, 2.25cqi, 10.5px)' }}
-          >
-            GETTING THERE
-          </span>
-        </div>
-
-        {/* Sign 2: YOUR STAY */}
-        <div
-          className="absolute left-[12.4%] w-[18.4%] h-[2.4%] text-center flex items-center justify-center select-none pointer-events-auto cursor-pointer"
-          style={{ top: '65.45%', transform: 'translateY(-6px) rotate(-5deg)' }}
-          title="Click to view travel guide"
-          onClick={() => setShowTravelModal(true)}
-        >
-          <span
-            className="font-['Cinzel',serif] font-semibold text-[#15375d] tracking-[0.11em] block whitespace-nowrap"
-            style={{ fontSize: 'clamp(7.5px, 2.4cqi, 11px)' }}
-          >
-            YOUR STAY
-          </span>
-        </div>
-
-        {/* Sign 3: THINGS TO DO */}
-        <div
-          className="absolute left-[12.4%] w-[18.4%] h-[2.4%] text-center flex items-center justify-center select-none pointer-events-auto cursor-pointer"
-          style={{ top: '69.05%', transform: 'translateY(-6px) rotate(-5deg)' }}
-          title="Click to view travel guide"
-          onClick={() => setShowTravelModal(true)}
-        >
-          <span
-            className="font-['Cinzel',serif] font-semibold text-[#15375d] tracking-[0.06em] block whitespace-nowrap"
-            style={{ fontSize: 'clamp(7px, 2.25cqi, 10.5px)' }}
-          >
-            THINGS TO DO
-          </span>
-        </div>
-
-        {/* Sign 4: WHAT TO PACK */}
-        <div
-          className="absolute left-[12.4%] w-[18.4%] h-[2.4%] text-center flex items-center justify-center select-none pointer-events-auto cursor-pointer"
-          style={{ top: '72.45%', transform: 'translateY(-6px) rotate(-5deg)' }}
-          title="Click to view travel guide"
-          onClick={() => setShowTravelModal(true)}
-        >
-          <span
-            className="font-['Cinzel',serif] font-semibold text-[#15375d] tracking-[0.06em] block whitespace-nowrap"
-            style={{ fontSize: 'clamp(7px, 2.25cqi, 10.5px)' }}
-          >
-            WHAT TO PACK
-          </span>
-        </div>
-
-        {/* Sign 5: NEED HELP? */}
-        <div
-          className="absolute left-[12.4%] w-[18.4%] h-[2.4%] text-center flex items-center justify-center select-none pointer-events-auto cursor-pointer"
-          style={{ top: '75.85%', transform: 'translateY(-6px) rotate(-5deg)' }}
-          title="Click to view travel guide"
-          onClick={() => setShowTravelModal(true)}
-        >
-          <span
-            className="font-['Cinzel',serif] font-semibold text-[#15375d] tracking-[0.08em] block whitespace-nowrap"
-            style={{ fontSize: 'clamp(7px, 2.25cqi, 10.5px)' }}
-          >
-            NEED HELP?
-          </span>
-        </div>
-      </div>
-
-      {/* Modals */}
-      <FamilyModal
-        isOpen={showFamilyModal}
-        onClose={() => setShowFamilyModal(false)}
-      />
-      <TravelModal
-        isOpen={showTravelModal}
-        onClose={() => setShowTravelModal(false)}
-      />
     </section>
   );
 }

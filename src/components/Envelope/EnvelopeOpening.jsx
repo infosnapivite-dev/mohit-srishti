@@ -1,18 +1,17 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import upperFlapImg from '../../assets/1-envelope-upper-flap.webp';
-import remainingImg from '../../assets/1-envelope-remaining.webp';
-import envelopeSealImg from '../../assets/first page - envelope seal.webp';
+import upperFlapImg from '../../assets/envelope upper flap.webp';
+import remainingImg from '../../assets/envelope bottom flap.webp';
+import envelopeSealImg from '../../assets/envelope seal.png';
 
 /**
  * EnvelopeOpening Component
- * 1. 1-envelope-remaining.webp placed at background
- * 2. 1-envelope-upper-flap.webp animated opening SLOWLY from FRONT side (positive 3D rotateX coming towards camera)
- * 3. first page - envelope seal.webp placed in center of envelope
- * 4. Click to open button removed
- * 5. Smooth blend effect dissolving both PNGs when envelope opens
+ * 1. envelope bottom flap.webp placed at background
+ * 2. envelope upper flap.webp animated opening SLOWLY from FRONT side (positive 3D rotateX coming towards camera)
+ * 3. envelope seal.png placed in center of envelope
+ * 4. Smooth blend effect dissolving when envelope opens
  */
-export default function EnvelopeOpening({ onOpenStart, onOpenComplete }) {
+export default function EnvelopeOpening({ onOpenStart, onVideoStart, onOpenComplete }) {
   const [isOpening, setIsOpening] = useState(false);
 
   const handleOpen = () => {
@@ -22,12 +21,19 @@ export default function EnvelopeOpening({ onOpenStart, onOpenComplete }) {
       onOpenStart();
     }
 
-    // Slide down time for bottom envelope to smoothly slide off-screen (1.0s delay + 3.8s slide = 4.8s)
+    // Start Page 1 video 2 seconds before envelope slide finishes (5650ms - 2000ms = 3650ms)
+    setTimeout(() => {
+      if (onVideoStart) {
+        onVideoStart();
+      }
+    }, 3650);
+
+    // Slide down time for bottom envelope to smoothly slide off-screen (1.8s delay + 3.8s slide = 5.6s)
     setTimeout(() => {
       if (onOpenComplete) {
         onOpenComplete();
       }
-    }, 4850);
+    }, 5650);
   };
 
   return (
@@ -59,7 +65,7 @@ export default function EnvelopeOpening({ onOpenStart, onOpenComplete }) {
           }
           transition={{
             y: {
-              delay: isOpening ? 1.0 : 0,
+              delay: isOpening ? 1.8 : 0,
               duration: 3.8,
               ease: [0.25, 0.1, 0.25, 1],
             },
@@ -76,6 +82,7 @@ export default function EnvelopeOpening({ onOpenStart, onOpenComplete }) {
         <motion.div
           className="absolute inset-0 w-full h-full z-20 pointer-events-none"
           style={{
+            marginTop: '-2px',
             transformOrigin: '50% 0%',
             transformStyle: 'preserve-3d',
             WebkitTransformStyle: 'preserve-3d',
@@ -94,7 +101,7 @@ export default function EnvelopeOpening({ onOpenStart, onOpenComplete }) {
               : { rotateX: 0, opacity: 1, scale: 1.045 }
           }
           transition={{
-            duration: 1.6,
+            duration: 3.2,
             times: [0, 0.35, 0.7, 1],
             ease: [0.25, 0.1, 0.25, 1],
           }}
@@ -111,7 +118,7 @@ export default function EnvelopeOpening({ onOpenStart, onOpenComplete }) {
           className="absolute z-30 pointer-events-auto flex items-center justify-center"
           style={{
             left: '50%',
-            top: '50%',
+            top: '61.5%',
             transform: 'translate(-50%, -50%)',
           }}
         >
@@ -128,13 +135,13 @@ export default function EnvelopeOpening({ onOpenStart, onOpenComplete }) {
                 : { opacity: 1, scale: 1, filter: 'blur(0px)' }
             }
             transition={{
-              duration: 0.55,
+              duration: 1.1,
               ease: [0.25, 0.1, 0.25, 1],
             }}
           >
             <img
               src={envelopeSealImg}
-              alt="SF Wax Seal"
+              alt="MS Wax Seal"
               className="w-full h-full object-contain pointer-events-none"
             />
           </motion.div>
@@ -143,7 +150,7 @@ export default function EnvelopeOpening({ onOpenStart, onOpenComplete }) {
         {/* Layer 4: Compact Elegant Pill "CLICK TO OPEN" Button */}
         <div
           className="absolute inset-x-0 z-30 pointer-events-auto flex justify-center items-center cursor-pointer select-none"
-          style={{ bottom: 'calc(5.5% + 50px)' }}
+          style={{ bottom: 'calc(5.5% + 8px)' }}
         >
           <motion.div
             initial={{ opacity: 1, y: 0 }}
@@ -155,9 +162,9 @@ export default function EnvelopeOpening({ onOpenStart, onOpenComplete }) {
             transition={{ duration: 0.45, ease: 'easeOut' }}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="px-5 py-1.5 sm:px-6 sm:py-2 rounded-full border border-[#9b6a38]/85 bg-[#f4ece1]/85 backdrop-blur-[2px] shadow-sm hover:bg-[#9b6a38]/10 transition-colors duration-200 whitespace-nowrap flex items-center justify-center text-center cursor-pointer"
+            className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full border border-[#9b6a38]/85 bg-[#f4ece1]/85 backdrop-blur-[2px] shadow-sm hover:bg-[#9b6a38]/10 transition-colors duration-200 whitespace-nowrap flex items-center justify-center text-center cursor-pointer"
           >
-            <span className="font-['Cinzel',serif] text-[10.5px] sm:text-[11.5px] font-medium tracking-[0.2em] text-[#1e3a58] uppercase select-none whitespace-nowrap block leading-none text-center pl-[0.2em]">
+            <span className="font-['Cinzel',serif] text-[9px] sm:text-[10px] font-medium tracking-[0.12em] text-[#1e3a58] uppercase select-none whitespace-nowrap block leading-none text-center pl-[0.12em]">
               CLICK TO OPEN
             </span>
           </motion.div>

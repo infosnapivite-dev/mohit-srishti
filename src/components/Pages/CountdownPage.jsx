@@ -1,163 +1,122 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import countdownBg from '../../assets/4-countdown page.webp';
-import numberCoverImg from '../../assets/countdown number cover.webp';
-import deviderImg from '../../assets/devider.webp';
+import celebrationsBg from '../../assets/page 3.webp';
+
+const EVENTS = [
+  {
+    id: 'mayra',
+    title: 'MAYRA',
+    day: '28',
+    suffix: 'TH',
+    rest: 'FEBRUARY 2027 • 11:00 AM ONWARDS',
+    top: '43.3%',
+  },
+  {
+    id: 'milni-sangeet',
+    title: 'MILNI & SANGEET',
+    day: '28',
+    suffix: 'TH',
+    rest: 'FEBRUARY 2027 • 6:30 PM ONWARDS',
+    top: '53.0%',
+  },
+  {
+    id: 'haldi-carnival',
+    title: 'HALDI & CARNIVAL',
+    day: '1',
+    suffix: 'ST',
+    rest: 'MARCH 2027 • 11:00 AM ONWARDS',
+    top: '62.3%',
+  },
+  {
+    id: 'wedding-reception',
+    title: 'WEDDING RECEPTION',
+    day: '1',
+    suffix: 'ST',
+    rest: 'MARCH 2027 • 6:30 PM ONWARDS',
+    top: '71.3%',
+  },
+  {
+    id: 'farewell-brunch',
+    title: 'FAREWELL BRUNCH',
+    day: '2',
+    suffix: 'ND',
+    rest: 'MARCH 2027 • 8:00 AM ONWARDS',
+    top: '79.8%',
+  },
+];
 
 export default function CountdownPage() {
-  const [daysRemaining, setDaysRemaining] = useState('000');
-
-  useEffect(() => {
-    const calculateDays = () => {
-      // Wedding date: January 20, 2027
-      const weddingDate = new Date('2027-01-20T00:00:00');
-      const now = new Date();
-      const difference = weddingDate.getTime() - now.getTime();
-      
-      if (difference > 0) {
-        const days = Math.ceil(difference / (1000 * 60 * 60 * 24));
-        // Format to 3 digits like "058" or "342"
-        setDaysRemaining(String(days).padStart(3, '0'));
-      } else {
-        setDaysRemaining('000');
-      }
-    };
-
-    calculateDays();
-    const interval = setInterval(calculateDays, 1000 * 60 * 60);
-    return () => clearInterval(interval);
-  }, []);
-
-  const handleAddToCalendar = () => {
-    // Generate Google Calendar Link
-    const title = encodeURIComponent("Smriti & Floyd Wedding Celebration");
-    const details = encodeURIComponent("Join us in celebrating the wedding of Smriti & Floyd at Taj Mussoorie Foothills, Dehradun.");
-    const location = encodeURIComponent("Taj Mussoorie Foothills, Dehradun, Uttarakhand, India");
-    const dates = "20270118T080000Z/20270120T183000Z";
-    
-    const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
-    window.open(googleCalendarUrl, '_blank');
-  };
-
-  const digits = daysRemaining.split('');
-
   return (
-    <section className="relative w-full aspect-[3000/5400] overflow-hidden select-none bg-[#f4ece1]">
-      {/* Background artwork (flowers at top corners, villa & mountains at bottom) */}
+    <section className="relative w-full aspect-[3000/5400] overflow-hidden select-none bg-[#f4ece1] [container-type:inline-size]">
+      {/* Page 3 Background Artwork (Stacked Event Cards) */}
       <img
-        src={countdownBg}
-        alt="Countdown to the Celebration"
+        src={celebrationsBg}
+        alt="Mohit & Srishti - The Celebrations"
         className="absolute inset-0 w-full h-full object-fill pointer-events-none gpu-accelerated"
         loading="eager"
       />
 
-      {/* Countdown Content Overlay */}
-      <div className="absolute top-[18%] inset-x-0 flex flex-col items-center text-center px-4 desktop-page-overlay">
-        {/* Title in one row with slightly smaller text */}
+      {/* Top Heading & Subtitle */}
+      <div
+        className="absolute inset-x-0 flex flex-col items-center text-center px-4 pointer-events-none"
+        style={{ top: '12.2%' }}
+      >
         <motion.h2
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif text-[10.5px] sm:text-xs md:text-[13px] tracking-[0.18em] text-[#916a3c] font-medium uppercase mb-3 whitespace-nowrap"
+          className="font-cormorant-infant uppercase font-semibold text-[#2d3319] tracking-[0.22em] leading-tight whitespace-nowrap"
+          style={{ fontSize: 'clamp(17px, 5.4cqi, 24px)' }}
         >
-          The Best Chapter is About to Begin
+          The Celebrations
         </motion.h2>
 
-        {/* Small Floral Divider */}
-        <motion.img
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          src={deviderImg}
-          alt="Divider"
-          className="w-24 sm:w-28 object-contain mb-5 pointer-events-none"
-        />
-
-        {/* 3 Number Cards with 2 vertical dividing lines matching reference image */}
-        <div className="flex items-center justify-center my-3 w-full">
-          {digits.map((digit, idx) => (
-            <React.Fragment key={idx}>
-              <motion.div
-                initial={{ scale: 0.82, opacity: 0, y: 15 }}
-                whileInView={{ scale: 1, opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: 0.25 + idx * 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="relative aspect-[1024/1536] flex items-center justify-center drop-shadow-sm flex-shrink-0"
-                style={{ width: '96px', maxWidth: '28%' }}
-              >
-                {/* Ornate Gold Border Frame Asset */}
-                <img
-                  src={numberCoverImg}
-                  alt="Ornate Frame"
-                  className="absolute inset-0 w-full h-full object-contain pointer-events-none"
-                />
-                {/* Number Digit (Vertically & horizontally centered inside frame) */}
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <span 
-                    className="font-numbers font-medium text-[#0f2d59] tracking-tight select-none leading-none inline-block text-center"
-                    style={{ fontSize: 'clamp(48px, 15vw, 68px)', transform: 'translateY(-1px)' }}
-                  >
-                    {digit}
-                  </span>
-                </div>
-              </motion.div>
-
-              {/* Slender golden vertical dividing line between frames */}
-              {idx < digits.length - 1 && (
-                <motion.div 
-                  initial={{ opacity: 0, scaleY: 0.4 }}
-                  whileInView={{ opacity: 1, scaleY: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ delay: 0.35 + idx * 0.15, duration: 0.6 }}
-                  className="w-[1px] bg-[#916a3c]/80 flex-shrink-0 mx-1.5 sm:mx-2.5"
-                  style={{ height: '72px' }}
-                />
-              )}
-            </React.Fragment>
-          ))}
-        </div>
-
-        {/* DAYS Label (Slightly Decreased Text Size) */}
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif text-[10px] sm:text-[11px] tracking-[0.25em] text-[#916a3c] font-semibold uppercase mt-5 mb-3"
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="font-cormorant-infant italic font-semibold text-[#9a7b3e] mt-1 leading-tight"
+          style={{ fontSize: 'clamp(11px, 3.3cqi, 14px)' }}
         >
-          Days
+          Click Each Event to View
         </motion.p>
-
-        {/* Divider */}
-        <motion.img
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          src={deviderImg}
-          alt="Divider"
-          className="w-24 sm:w-28 object-contain mb-5 pointer-events-none"
-        />
-
-        {/* Add Events to Calendar Button (Matching Reference Image) */}
-        <motion.button
-          type="button"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.75, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={handleAddToCalendar}
-          className="px-5 py-1.5 sm:px-6 sm:py-2 rounded-full border border-[#a87f48]/80 bg-transparent hover:bg-[#a87f48]/10 transition-colors duration-200 cursor-pointer shadow-none"
-        >
-          <span className="font-serif text-[9.5px] sm:text-[10.5px] tracking-[0.2em] text-[#916a3c] font-medium uppercase select-none block">
-            Add Events to Calendar
-          </span>
-        </motion.button>
       </div>
+
+      {/* 5 Event Labels Positioned Centered Inside Each Stacked Card */}
+      {EVENTS.map((ev, index) => (
+        <div
+          key={ev.id}
+          className="absolute w-[76%] flex flex-col items-center text-center pointer-events-none"
+          style={{
+            left: '50%',
+            top: ev.top,
+            transform: 'translate(-50%, -50%)',
+          }}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.2 + index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <h3
+              className="font-cormorant-infant uppercase font-semibold text-[#2d3319] tracking-[0.1em] leading-tight whitespace-nowrap"
+              style={{ fontSize: 'clamp(12px, 3.8cqi, 16px)' }}
+            >
+              {ev.title}
+            </h3>
+            <p
+              className="font-cormorant-infant uppercase font-semibold text-[#2d3319] tracking-[0.06em] mt-0.5 leading-tight whitespace-nowrap"
+              style={{ fontSize: 'clamp(8px, 2.35cqi, 10px)' }}
+            >
+              {ev.day}
+              <sup className="text-[0.65em] align-super">{ev.suffix}</sup> {ev.rest}
+            </p>
+          </motion.div>
+        </div>
+      ))}
     </section>
   );
 }

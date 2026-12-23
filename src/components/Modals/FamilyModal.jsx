@@ -119,14 +119,14 @@ export default function FamilyModal({ isOpen, onClose }) {
             animate="visible"
             className="absolute top-[2.8%] inset-x-0 flex flex-col items-center text-center px-4 sm:px-6 pointer-events-none"
           >
-            {/* Top Monogram Emblem Logo (Smriti & Floyd) */}
+            {/* Top Monogram Emblem Logo (Mohit & Srishti) */}
             <motion.div
               variants={logoVariants}
               className="w-[64px] h-[64px] sm:w-[72px] sm:h-[72px] mb-1.5 flex items-center justify-center flex-shrink-0"
             >
               <img
                 src={logoImg}
-                alt="Smriti & Floyd Logo"
+                alt="Mohit & Srishti Logo"
                 className="w-full h-full object-contain pointer-events-none drop-shadow-sm"
               />
             </motion.div>
