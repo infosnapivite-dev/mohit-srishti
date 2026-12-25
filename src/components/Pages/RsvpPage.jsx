@@ -298,7 +298,7 @@ export default function RsvpPage() {
               className="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#9a7b3e]/65 bg-[#f4e8d7] font-cormorant-infant uppercase font-semibold text-[#8b6f38] tracking-[0.14em] leading-none select-none shadow-sm whitespace-nowrap"
               style={{ fontSize: 'clamp(9px, 2.6cqi, 11.5px)' }}
             >
-              Love in Motion
+              Tap to animate
             </motion.span>
           </div>
         )}
