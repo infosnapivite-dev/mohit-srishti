@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import warmRegardsBg from '../../assets/page 6.webp';
+import page6Gif from '../../assets/page 6 gif.gif';
 
 const Diamond = ({ className = 'my-1.5' }) => (
   <span
@@ -12,6 +13,64 @@ const Diamond = ({ className = 'my-1.5' }) => (
 );
 
 export default function RsvpPage() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isGifLoaded, setIsGifLoaded] = useState(false);
+  const [playKey, setPlayKey] = useState(0);
+  const canvasRef = useRef(null);
+  const gifImgRef = useRef(null);
+  const timerRef = useRef(null);
+
+  // Draw the static first frame onto canvas on mount
+  useEffect(() => {
+    const img = new Image();
+    img.src = page6Gif;
+    img.onload = () => {
+      const canvas = canvasRef.current;
+      if (canvas && img.naturalWidth > 0) {
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        }
+      }
+    };
+
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handlePlayGifOnce = () => {
+    if (isPlaying) return;
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setIsGifLoaded(false);
+    setPlayKey((k) => k + 1);
+    setIsPlaying(true);
+  };
+
+  const handleGifLoad = () => {
+    setIsGifLoaded(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    // 48 frames / 4000ms total duration: capture final frame right before loop & stop
+    timerRef.current = setTimeout(() => {
+      const canvas = canvasRef.current;
+      const img = gifImgRef.current;
+      if (canvas && img && img.naturalWidth > 0) {
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        }
+      }
+      setIsPlaying(false);
+      setIsGifLoaded(false);
+    }, 3950);
+  };
+
   return (
     <section className="relative w-full aspect-[3000/5400] overflow-hidden select-none bg-[#f4ece1] [container-type:inline-size]">
       {/* Page 6 Background Artwork (Warm Regards) */}
@@ -200,6 +259,49 @@ export default function RsvpPage() {
             Hitech Sweet Water Tech Pvt. Ltd.
           </p>
         </motion.div>
+      </div>
+      {/* Bottom Animated GIF (Paused on canvas until tapped; plays once for 4s) */}
+      <div
+        onClick={handlePlayGifOnce}
+        className="absolute bottom-0 inset-x-0 z-10 cursor-pointer pointer-events-auto"
+        style={{ aspectRatio: '776 / 398' }}
+        title="Tap to play animation"
+      >
+        {/* Static Canvas: hides in the exact same render that the loaded GIF reveals */}
+        <canvas
+          ref={canvasRef}
+          className={`w-full h-full block pointer-events-none ${
+            isPlaying && isGifLoaded ? 'opacity-0' : 'opacity-100'
+          }`}
+        />
+
+        {/* Live GIF reveals only after onLoad fires, then plays once */}
+        {isPlaying && (
+          <img
+            key={playKey}
+            ref={gifImgRef}
+            src={`${page6Gif}?play=${playKey}`}
+            onLoad={handleGifLoad}
+            alt="Mohit & Srishti - Animated Illustration"
+            className={`absolute inset-0 w-full h-full object-contain pointer-events-none ${
+              isGifLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        )}
+
+        {/* Minimal Pill-Shaped "TAP" Indication above the left tree */}
+        {!isPlaying && (
+          <div className="absolute left-[15%] top-[18%] pointer-events-none">
+            <motion.span
+              animate={{ opacity: [0.75, 1, 0.75] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#9a7b3e]/65 bg-[#f4e8d7] font-cormorant-infant uppercase font-semibold text-[#8b6f38] tracking-[0.14em] leading-none select-none shadow-sm"
+              style={{ fontSize: 'clamp(9px, 2.6cqi, 11.5px)' }}
+            >
+              Tap
+            </motion.span>
+          </div>
+        )}
       </div>
     </section>
   );

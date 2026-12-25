@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import celebrationsBg from '../../assets/page 3.webp';
+import EventDetailModal from '../Modals/EventDetailModal';
 
 const EVENTS = [
   {
@@ -46,6 +47,8 @@ const EVENTS = [
 ];
 
 export default function CountdownPage() {
+  const [selectedEvent, setSelectedEvent] = useState(null);
+
   return (
     <section className="relative w-full aspect-[3000/5400] overflow-hidden select-none bg-[#f4ece1] [container-type:inline-size]">
       {/* Page 3 Background Artwork (Stacked Event Cards) */}
@@ -84,21 +87,25 @@ export default function CountdownPage() {
         </motion.p>
       </div>
 
-      {/* 5 Event Labels Positioned Centered Inside Each Stacked Card */}
+      {/* 5 Clickable Event Cards Positioned Centered Inside Each Stacked Card */}
       {EVENTS.map((ev, index) => (
         <div
           key={ev.id}
-          className="absolute w-[76%] flex flex-col items-center text-center pointer-events-none"
+          onClick={() => setSelectedEvent(ev)}
+          className="absolute w-[78%] h-[8%] flex flex-col items-center justify-center text-center cursor-pointer pointer-events-auto"
           style={{
             left: '50%',
             top: ev.top,
             transform: 'translate(-50%, -50%)',
           }}
+          title={`Click to view ${ev.title}`}
         >
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.7, delay: 0.2 + index * 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
             <h3
@@ -117,6 +124,12 @@ export default function CountdownPage() {
           </motion.div>
         </div>
       ))}
+
+      {/* Event Background Modal */}
+      <EventDetailModal
+        event={selectedEvent}
+        onClose={() => setSelectedEvent(null)}
+      />
     </section>
   );
 }

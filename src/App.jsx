@@ -16,6 +16,18 @@ import page4Bg from './assets/page 4.webp';
 import page5Bg from './assets/page 5.webp';
 import page6Bg from './assets/page 6.webp';
 import page7Bg from './assets/page 7.webp';
+import mayraEventBg from './assets/events/mayra.webp';
+import mayraFlowerTail from './assets/events/mayra flower tail.webp';
+import sangeetEventBg from './assets/events/sangeet 1.webp';
+import sangeetEventBg2 from './assets/events/sangeet 2.webp';
+import haldiEventBg from './assets/events/haldi.webp';
+import haldiBird from './assets/events/haldi bird.webp';
+import haldiTail1 from './assets/events/haldi flower tail 1.webp';
+import haldiTail2 from './assets/events/haldi flower tail 2.webp';
+import weddingEventBg from './assets/events/wedding.webp';
+import farewellEventBg from './assets/events/farewell.webp';
+import farewellLeftPlant from './assets/events/farewell left plant.webp';
+import farewellRightPlant from './assets/events/farewell right plant.webp';
 import { preloadImages } from './utils/imagePreloader';
 import './styles/iphone-mockup.css';
 
@@ -35,6 +47,18 @@ export default function App() {
       page5Bg,
       page6Bg,
       page7Bg,
+      mayraEventBg,
+      mayraFlowerTail,
+      sangeetEventBg,
+      sangeetEventBg2,
+      haldiEventBg,
+      haldiBird,
+      haldiTail1,
+      haldiTail2,
+      weddingEventBg,
+      farewellEventBg,
+      farewellLeftPlant,
+      farewellRightPlant,
     ]);
   }, []);
 

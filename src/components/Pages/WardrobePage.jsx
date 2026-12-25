@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import familiesBg from '../../assets/page 5.webp';
+import groomGif from '../../assets/page 5 groom hello.gif';
+import brideGif from '../../assets/page 5 bride hello.gif';
 
 const DiamondDivider = () => (
   <span className="block text-[#9a7b3e] leading-none my-1.5 sm:my-2" style={{ fontSize: 'clamp(6px, 1.8cqi, 8px)' }}>
@@ -9,6 +11,75 @@ const DiamondDivider = () => (
 );
 
 export default function WardrobePage() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [groomLoaded, setGroomLoaded] = useState(false);
+  const [brideLoaded, setBrideLoaded] = useState(false);
+  const [playKey, setPlayKey] = useState(0);
+
+  const groomCanvasRef = useRef(null);
+  const brideCanvasRef = useRef(null);
+  const groomImgRef = useRef(null);
+  const brideImgRef = useRef(null);
+  const timerRef = useRef(null);
+
+  const bothLoaded = groomLoaded && brideLoaded;
+
+  const drawToCanvas = (canvas, img) => {
+    if (canvas && img && (img.naturalWidth || img.width) > 0) {
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+      }
+    }
+  };
+
+  // Draw static first frame of both GIFs onto canvases on mount
+  useEffect(() => {
+    const gImg = new Image();
+    gImg.src = groomGif;
+    gImg.onload = () => drawToCanvas(groomCanvasRef.current, gImg);
+
+    const bImg = new Image();
+    bImg.src = brideGif;
+    bImg.onload = () => drawToCanvas(brideCanvasRef.current, bImg);
+
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  // Once both GIFs finish loading, play once for 4440ms then freeze on final frame
+  useEffect(() => {
+    if (!isPlaying || !bothLoaded) return;
+
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      drawToCanvas(groomCanvasRef.current, groomImgRef.current);
+      drawToCanvas(brideCanvasRef.current, brideImgRef.current);
+      setIsPlaying(false);
+      setGroomLoaded(false);
+      setBrideLoaded(false);
+    }, 4390);
+
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [isPlaying, bothLoaded]);
+
+  const handlePlayOnce = () => {
+    if (isPlaying) return;
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setGroomLoaded(false);
+    setBrideLoaded(false);
+    setPlayKey((k) => k + 1);
+    setIsPlaying(true);
+  };
+
   return (
     <section className="relative w-full aspect-[3000/5400] overflow-hidden select-none bg-[#f4ece1] [container-type:inline-size]">
       {/* Page 5 Background Artwork (The Families) */}
@@ -18,6 +89,92 @@ export default function WardrobePage() {
         className="absolute inset-0 w-full h-full object-fill pointer-events-none gpu-accelerated"
         loading="eager"
       />
+
+      {/* Interactive Pavilions + Center TAP Zone */}
+      <div
+        onClick={handlePlayOnce}
+        className="absolute inset-x-0 top-[20%] h-[23%] z-10 cursor-pointer pointer-events-auto"
+        title="Tap to play animation"
+      >
+        {/* Groom GIF inside Left Pavilion */}
+        <div
+          className="absolute w-[18.5%] aspect-square pointer-events-none"
+          style={{
+            left: '25.2%',
+            top: '50%',
+            transform: 'translateX(-50%)',
+          }}
+        >
+          <canvas
+            ref={groomCanvasRef}
+            className={`w-full h-full block pointer-events-none ${
+              isPlaying && bothLoaded ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
+          {isPlaying && (
+            <img
+              key={`groom-${playKey}`}
+              ref={groomImgRef}
+              src={`${groomGif}?play=${playKey}`}
+              onLoad={() => setGroomLoaded(true)}
+              alt="Mohit"
+              className={`absolute inset-0 w-full h-full object-contain pointer-events-none ${
+                bothLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          )}
+        </div>
+
+        {/* Bride GIF inside Right Pavilion */}
+        <div
+          className="absolute w-[18.5%] aspect-square pointer-events-none"
+          style={{
+            left: '74.8%',
+            top: '50%',
+            transform: 'translateX(-50%)',
+          }}
+        >
+          <canvas
+            ref={brideCanvasRef}
+            className={`w-full h-full block pointer-events-none ${
+              isPlaying && bothLoaded ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
+          {isPlaying && (
+            <img
+              key={`bride-${playKey}`}
+              ref={brideImgRef}
+              src={`${brideGif}?play=${playKey}`}
+              onLoad={() => setBrideLoaded(true)}
+              alt="Srishti"
+              className={`absolute inset-0 w-full h-full object-contain pointer-events-none ${
+                bothLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          )}
+        </div>
+
+        {/* Minimal Center Pill-Shaped TAP Indicator (hides immediately when playing; solid bg covers center line) */}
+        {!isPlaying && (
+          <div
+            className="absolute pointer-events-none"
+            style={{
+              left: '50%',
+              top: '62%',
+              transform: 'translate(-50%, -50%)',
+            }}
+          >
+            <motion.span
+              animate={{ opacity: [0.75, 1, 0.75] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#9a7b3e]/75 bg-[#f4e8d7] font-cormorant-infant uppercase font-semibold text-[#8b6f38] tracking-[0.14em] leading-none select-none shadow-sm"
+              style={{ fontSize: 'clamp(9px, 2.6cqi, 11.5px)' }}
+            >
+              Tap
+            </motion.span>
+          </div>
+        )}
+      </div>
 
       {/* Top Heading & Subtitle */}
       <div

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import upperFlapImg from '../../assets/envelope upper flap.webp';
 import remainingImg from '../../assets/envelope bottom flap.webp';
-import envelopeSealImg from '../../assets/envelope seal.png';
+import envelopeSealImg from '../../assets/envelope seal.webp';
 
 /**
  * EnvelopeOpening Component
