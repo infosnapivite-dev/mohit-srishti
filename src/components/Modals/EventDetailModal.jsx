@@ -22,6 +22,43 @@ const EVENT_BG_MAP = {
   'farewell-brunch': farewellBg,
 };
 
+const EventFloralDivider = () => (
+  <svg
+    className="w-4 h-4 sm:w-5 sm:h-5"
+    viewBox="0 0 64 64"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    {/* Outer Tulip Cup */}
+    <path
+      d="M32 10 C28.5 15 26.5 18 25 19 C23.5 17 21.5 15 20 14 C18.5 22 19.5 34 32 37 C44.5 34 45.5 22 44 14 C42.5 15 40.5 17 39 19 C37.5 18 35.5 15 32 10 Z"
+      fill="#6f2022"
+    />
+    {/* Lighter Inner Center Petal */}
+    <path
+      d="M32 17 C28.5 22.5 27.5 29.5 32 34.5 C36.5 29.5 35.5 22.5 32 17 Z"
+      fill="#a84446"
+    />
+    {/* Stem */}
+    <path
+      d="M32 35.5 L32 54"
+      stroke="#6f2022"
+      strokeWidth="2.8"
+      strokeLinecap="round"
+    />
+    {/* Left Leaf */}
+    <path
+      d="M31.5 49 C24 49.5 16.5 46 14 39.5 C21 38.5 27.5 42.5 31.5 49 Z"
+      fill="#6f2022"
+    />
+    {/* Right Leaf */}
+    <path
+      d="M32.5 49 C40 49.5 47.5 46 50 39.5 C43 38.5 36.5 42.5 32.5 49 Z"
+      fill="#6f2022"
+    />
+  </svg>
+);
+
 const MAYRA_TAILS = [
   { left: '-1.5%', top: '4%', width: '14.5%', duration: 4.2, delay: 0 },
   { left: '3%', top: '1%', width: '17.5%', duration: 4.8, delay: 0.4 },
@@ -170,10 +207,10 @@ function HaldiHummingbird() {
           <motion.span
             animate={{ opacity: [0.75, 1, 0.75] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#1e2920]/45 bg-[#e6f3fa]/90 font-cormorant-infant uppercase font-semibold text-[#1e2920] tracking-[0.14em] leading-none select-none shadow-sm"
-            style={{ fontSize: 'clamp(9px, 2.6cqi, 11.5px)' }}
+            className="inline-flex items-center justify-center px-[10px] py-[3px] rounded-full border border-[#1e2920]/45 bg-[#e6f3fa]/90 font-cormorant-infant uppercase font-semibold text-[#1e2920] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+            style={{ fontSize: 'clamp(7.5px, 2.15cqi, 9.5px)' }}
           >
-            Tap
+            Wings of Haldi
           </motion.span>
         </div>
       )}
@@ -191,7 +228,7 @@ const randomSkyStar = () => {
   return { left: `${left.toFixed(1)}%`, top: `${top.toFixed(1)}%` };
 };
 
-function SangeetTwinkleStars() {
+function SangeetTwinkleStars({ boosted = false }) {
   const [stars, setStars] = useState(() =>
     Array.from({ length: 5 }, (_, idx) => ({
       id: idx,
@@ -205,7 +242,7 @@ function SangeetTwinkleStars() {
     setStars((prev) =>
       prev.map((s) =>
         s.id === id
-          ? { ...s, tick: s.tick + 1, delay: 0.2, ...randomSkyStar() }
+          ? { ...s, tick: s.tick + 1, delay: boosted ? 0.05 : 0.2, ...randomSkyStar() }
           : s
       )
     );
@@ -217,10 +254,13 @@ function SangeetTwinkleStars() {
         <motion.div
           key={`${star.id}-${star.tick}`}
           initial={{ opacity: 0, scale: 0.3 }}
-          animate={{ opacity: [0, 0.95, 0], scale: [0.3, 1.15, 0.3] }}
+          animate={{
+            opacity: [0, 0.95, 0],
+            scale: [0.3, 1.15, 0.3],
+          }}
           transition={{
-            duration: 2.0,
-            delay: star.delay,
+            duration: boosted ? 1.0 : 2.0,
+            delay: boosted ? 0.05 : star.delay,
             ease: 'easeInOut',
           }}
           onAnimationComplete={() => relocateStar(star.id)}
@@ -228,8 +268,8 @@ function SangeetTwinkleStars() {
           style={{
             left: star.left,
             top: star.top,
-            width: '4.5cqi',
-            height: '4.5cqi',
+            width: boosted ? 'calc(4.5cqi + 2px)' : '4.5cqi',
+            height: boosted ? 'calc(4.5cqi + 2px)' : '4.5cqi',
             transform: 'translate(-50%, -50%)',
             mixBlendMode: 'screen',
           }}
@@ -266,6 +306,83 @@ const PINK_PETALS = Array.from({ length: 16 }, (_, i) => ({
   color: i % 3 === 0 ? '#f49cb3' : i % 3 === 1 ? '#ed7fa0' : '#f9c2d1',
   rotateStart: (i * 42) % 360,
 }));
+
+function MayraPetalBurstLayer({ bursts }) {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none z-20">
+      {bursts.map((burst) =>
+        burst.petals.map((p) => (
+          <motion.div
+            key={`${burst.id}-${p.id}`}
+            initial={{
+              left: p.startLeft,
+              top: p.startTop,
+              opacity: 0,
+              scale: 0.6,
+              rotate: p.rotateStart,
+            }}
+            animate={{
+              left: [p.startLeft, p.midLeft, p.endLeft],
+              top: [p.startTop, p.midTop, p.endTop],
+              opacity: [0, 0.95, 0.9, 0],
+              scale: [0.65, 1, 0.95, 0.85],
+              rotate: [p.rotateStart, p.rotateStart + 140, p.rotateStart + 280],
+            }}
+            transition={{
+              duration: p.duration,
+              delay: p.delay,
+              times: [0, 0.45, 1],
+              ease: 'easeInOut',
+            }}
+            className="absolute pointer-events-none"
+            style={{
+              width: `${p.size}px`,
+              height: `${p.size * 1.3}px`,
+              background: `radial-gradient(ellipse at 35% 30%, #ff8cb4 0%, ${p.color} 65%, #a31d4e 100%)`,
+              borderRadius: '85% 15% 75% 25% / 80% 20% 80% 20%',
+              boxShadow: '0 1px 3px rgba(140, 20, 65, 0.25)',
+            }}
+          />
+        ))
+      )}
+    </div>
+  );
+}
+
+function PetalBurstLayer({ bursts }) {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none z-20">
+      {bursts.map((burst) =>
+        burst.petals.map((p) => (
+          <motion.div
+            key={`${burst.id}-${p.id}`}
+            initial={{ top: '-4%', x: 0, opacity: 0, rotate: p.rotateStart }}
+            animate={{
+              top: ['-4%', '104%'],
+              x: [0, p.drift, -p.drift * 0.55, p.drift * 0.45],
+              opacity: [0, 0.95, 0.9, 0],
+              rotate: [p.rotateStart, p.rotateStart + 260],
+            }}
+            transition={{
+              duration: p.duration,
+              delay: p.delay,
+              ease: 'linear',
+            }}
+            className="absolute pointer-events-none"
+            style={{
+              left: p.left,
+              width: `${p.size}px`,
+              height: `${p.size * 1.35}px`,
+              background: `radial-gradient(ellipse at 35% 30%, #ffe6ee 0%, ${p.color} 65%, #d96484 100%)`,
+              borderRadius: '85% 15% 75% 25% / 80% 20% 80% 20%',
+              boxShadow: '0 1px 3px rgba(180, 70, 95, 0.22)',
+            }}
+          />
+        ))
+      )}
+    </div>
+  );
+}
 
 function PinkPetalsShower() {
   return (
@@ -490,10 +607,10 @@ function FarewellPondCanvas() {
           <motion.span
             animate={{ opacity: [0.75, 1, 0.75] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#f4ece1]/75 bg-[#3e586e]/75 backdrop-blur-[2px] font-cormorant-infant uppercase font-semibold text-[#f7ead9] tracking-[0.14em] leading-none select-none shadow-sm"
-            style={{ fontSize: 'clamp(9px, 2.6cqi, 11.5px)' }}
+            className="inline-flex items-center justify-center px-[11px] py-[3px] rounded-full border border-[#f4ece1]/75 bg-[#3e586e]/75 backdrop-blur-[2px] font-cormorant-infant uppercase font-semibold text-[#f7ead9] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+            style={{ fontSize: 'clamp(8px, 2.2cqi, 10px)' }}
           >
-            Tap
+            Tap for Ripples
           </motion.span>
         </div>
       )}
@@ -805,13 +922,65 @@ export default function EventDetailModal({ event, onClose }) {
   const [isMayraAnimated, setIsMayraAnimated] = useState(false);
   const [isDeepakLit, setIsDeepakLit] = useState(false);
   const [isHawanLit, setIsHawanLit] = useState(false);
+  const [isStarsBoosted, setIsStarsBoosted] = useState(false);
+  const [petalBursts, setPetalBursts] = useState([]);
+  const [mayraPetalBursts, setMayraPetalBursts] = useState([]);
 
   useEffect(() => {
     setShowSangeet2(false);
     setIsMayraAnimated(false);
     setIsDeepakLit(false);
     setIsHawanLit(false);
+    setIsStarsBoosted(false);
+    setPetalBursts([]);
+    setMayraPetalBursts([]);
   }, [event?.id]);
+
+  const triggerMayraPetals = () => {
+    const burstId = Date.now() + Math.random();
+    const petals = Array.from({ length: 16 }, (_, i) => {
+      const startX = 87 + Math.random() * 10;
+      const startY = 38 + Math.random() * 11;
+      const endX = 48 + Math.random() * 34; // lands across bride & groom
+      const endY = 76 + Math.random() * 14;
+      return {
+        id: i,
+        startLeft: `${startX.toFixed(1)}%`,
+        startTop: `${startY.toFixed(1)}%`,
+        midLeft: `${(endX + (startX - endX) * 0.45 + (Math.random() - 0.5) * 6).toFixed(1)}%`,
+        midTop: `${(startY + (endY - startY) * 0.32 - 3).toFixed(1)}%`,
+        endLeft: `${endX.toFixed(1)}%`,
+        endTop: `${endY.toFixed(1)}%`,
+        delay: Math.random() * 0.6,
+        duration: 3.4 + Math.random() * 1.4,
+        size: 5.0 + Math.random() * 2.2,
+        color: i % 3 === 0 ? '#d93870' : i % 3 === 1 ? '#e84f86' : '#c4285f',
+        rotateStart: Math.floor(Math.random() * 360),
+      };
+    });
+    setMayraPetalBursts((prev) => [...prev.slice(-2), { id: burstId, petals }]);
+  };
+
+  const triggerPetalBundle = () => {
+    const burstId = Date.now() + Math.random();
+    const petals = Array.from({ length: 14 }, (_, i) => ({
+      id: i,
+      left: `${12 + Math.random() * 76}%`,
+      delay: Math.random() * 0.85,
+      duration: 6.5 + Math.random() * 3.0,
+      drift: (Math.random() > 0.5 ? 1 : -1) * (12 + Math.random() * 14),
+      size: 6.5 + Math.random() * 3.5,
+      color: i % 3 === 0 ? '#f49cb3' : i % 3 === 1 ? '#ed7fa0' : '#f9c2d1',
+      rotateStart: Math.floor(Math.random() * 360),
+    }));
+    setPetalBursts((prev) => [...prev.slice(-2), { id: burstId, petals }]);
+  };
+
+  useEffect(() => {
+    if (!isStarsBoosted) return;
+    const timer = setTimeout(() => setIsStarsBoosted(false), 1400);
+    return () => clearTimeout(timer);
+  }, [isStarsBoosted]);
 
   useEffect(() => {
     if (!isMayraAnimated) return;
@@ -874,7 +1043,7 @@ export default function EventDetailModal({ event, onClose }) {
                 />
 
                 {/* Golden Flash-Line Stars — each star relocates to a new spot on every blink */}
-                {showSangeet2 && <SangeetTwinkleStars />}
+                {(showSangeet2 || isStarsBoosted) && <SangeetTwinkleStars boosted={isStarsBoosted} />}
 
                 {/* Milni & Sangeet Typography Overlay */}
                 <div
@@ -885,7 +1054,7 @@ export default function EventDetailModal({ event, onClose }) {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-bickham font-normal text-white leading-none whitespace-nowrap"
+                    className="font-candlescript font-normal text-white leading-none whitespace-nowrap"
                     style={{ fontSize: 'clamp(36px, 11.8cqi, 56px)' }}
                   >
                     Milni &amp; Sangeet
@@ -906,15 +1075,9 @@ export default function EventDetailModal({ event, onClose }) {
                     initial={{ opacity: 0, scale: 0.7 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.65, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                    className="my-2.5 text-[#c93b42]"
+                    className="my-2.5"
                   >
-                    <svg
-                      className="w-4 h-4 sm:w-5 sm:h-5"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path d="M12 3c-1.5 2.5-2.5 4.8-2.5 6.8 0 1.4.8 2.5 1.8 3-.2-.8-.3-1.7-.1-2.6.2 1 .5 1.8.8 2.5.3-.7.6-1.5.8-2.5.2.9.1 1.8-.1 2.6 1-.5 1.8-1.6 1.8-3C14.5 7.8 13.5 5.5 12 3zm-5.2 4.2c-.3 2.3.4 4.5 1.8 5.8.9.8 2 1.2 2.9 1.2-.8-.7-1.4-1.8-1.7-3.1-.7-.5-1.9-2.1-3-3.9zm10.4 0c-1.1 1.8-2.3 3.4-3 3.9-.3 1.3-.9 2.4-1.7 3.1.9 0 2-.4 2.9-1.2 1.4-1.3 2.1-3.5 1.8-5.8zM12 14.5c-.6 0-1 .4-1 1v4.5a1 1 0 102 0v-4.5c0-.6-.4-1-1-1z" />
-                    </svg>
+                    <EventFloralDivider />
                   </motion.div>
 
                   <motion.p
@@ -938,19 +1101,40 @@ export default function EventDetailModal({ event, onClose }) {
                   </motion.p>
                 </div>
 
-                {/* Minimal Pill-Shaped TAP Indicator near Bottom-Right Candles (hides after click) */}
-                {!showSangeet2 && (
+                {/* Minimal Pill-Shaped Twinkle Stars Indicator in Right Night Sky (boosts stars glow for 1.4s) */}
+                {!isStarsBoosted && (
                   <div
-                    className="absolute z-20 pointer-events-none"
-                    style={{ right: '8%', bottom: '15%' }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsStarsBoosted(true);
+                    }}
+                    className="absolute z-20 cursor-pointer pointer-events-auto"
+                    style={{ right: '8%', top: '44%' }}
                   >
                     <motion.span
                       animate={{ opacity: [0.75, 1, 0.75] }}
                       transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                      className="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#ffe46b]/65 bg-[#121c36]/80 font-cormorant-infant uppercase font-semibold text-[#ffe46b] tracking-[0.14em] leading-none select-none shadow-sm"
-                      style={{ fontSize: 'clamp(9px, 2.6cqi, 11.5px)' }}
+                      className="inline-flex items-center justify-center px-[11px] py-[3px] rounded-full border border-[#ffe46b]/65 bg-[#121c36]/80 font-cormorant-infant uppercase font-semibold text-[#ffe46b] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+                      style={{ fontSize: 'clamp(8px, 2.2cqi, 10px)' }}
                     >
-                      Tap
+                      Twinkle Stars
+                    </motion.span>
+                  </div>
+                )}
+
+                {/* Minimal Pill-Shaped Light the Night Indicator near Bottom-Right Candles (hides after click) */}
+                {!showSangeet2 && (
+                  <div
+                    className="absolute z-20 pointer-events-none"
+                    style={{ right: '6%', bottom: '15%' }}
+                  >
+                    <motion.span
+                      animate={{ opacity: [0.75, 1, 0.75] }}
+                      transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                      className="inline-flex items-center justify-center px-[11px] py-[3px] rounded-full border border-[#ffe46b]/65 bg-[#121c36]/80 font-cormorant-infant uppercase font-semibold text-[#ffe46b] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+                      style={{ fontSize: 'clamp(8px, 2.2cqi, 10px)' }}
+                    >
+                      Light the Night
                     </motion.span>
                   </div>
                 )}
@@ -960,43 +1144,29 @@ export default function EventDetailModal({ event, onClose }) {
             {/* Mayra Elements & Typography */}
             {event.id === 'mayra' && (
               <>
-                {/* Clickable Hanging Flower Tails Zone */}
-                <div
-                  onClick={() => setIsMayraAnimated(true)}
-                  className="absolute left-0 top-0 w-[34%] h-[36%] z-20 cursor-pointer pointer-events-auto"
-                  title="Tap to animate flowers"
-                >
+                {/* Continuous Gently Swaying Hanging Flower Tails */}
+                <div className="absolute left-0 top-0 w-[34%] h-[36%] z-10 pointer-events-none">
                   {MAYRA_TAILS.map((tail, idx) => (
                     <motion.img
                       key={idx}
                       src={mayraFlowerTail}
                       alt=""
-                      initial={{ opacity: 0, y: -12, rotate: 0 }}
-                      animate={
-                        isMayraAnimated
-                          ? {
-                            opacity: 1,
-                            y: 0,
-                            rotate: [0, -4, 3.5, -2.5, 1.5, 0],
-                          }
-                          : { opacity: 1, y: 0, rotate: 0 }
-                      }
-                      transition={
-                        isMayraAnimated
-                          ? {
-                            opacity: { duration: 0.2 },
-                            y: { duration: 0.2 },
-                            rotate: {
-                              duration: 2,
-                              delay: idx * 0.05,
-                              ease: 'easeInOut',
-                            },
-                          }
-                          : {
-                            opacity: { duration: 0.7, delay: 0.1 + idx * 0.08 },
-                            y: { duration: 0.8, delay: 0.1 + idx * 0.08, ease: [0.22, 1, 0.36, 1] },
-                          }
-                      }
+                      initial={{ opacity: 0, y: -12 }}
+                      animate={{
+                        opacity: 1,
+                        y: 0,
+                        rotate: [-1.8, 1.8, -1.8],
+                      }}
+                      transition={{
+                        opacity: { duration: 0.7, delay: 0.1 + idx * 0.08 },
+                        y: { duration: 0.8, delay: 0.1 + idx * 0.08, ease: [0.22, 1, 0.36, 1] },
+                        rotate: {
+                          duration: tail.duration,
+                          delay: tail.delay,
+                          repeat: Infinity,
+                          ease: 'easeInOut',
+                        },
+                      }}
                       className="absolute h-auto object-contain pointer-events-none"
                       style={{
                         left: `${parseFloat(tail.left) * (100 / 34)}%`,
@@ -1006,24 +1176,28 @@ export default function EventDetailModal({ event, onClose }) {
                       }}
                     />
                   ))}
+                </div>
 
-                  {/* Minimal Pill-Shaped TAP Indicator */}
-                  {!isMayraAnimated && (
-                    <div
-                      onClick={() => setIsMayraAnimated(true)}
-                      className="absolute pointer-events-auto cursor-pointer"
-                      style={{ left: '40%', top: '78%', transform: 'translate(-50%, -50%)' }}
+                {/* Bougainvillea Petals Shower from Right Plant onto the Couple */}
+                <MayraPetalBurstLayer bursts={mayraPetalBursts} />
+
+                {/* Clickable Right Bougainvillea Plant + Tap for Petals Button */}
+                <div
+                  onClick={triggerMayraPetals}
+                  className="absolute right-0 top-[35%] w-[18%] h-[23%] z-20 cursor-pointer pointer-events-auto"
+                  title="Tap for petals"
+                >
+                  <div className="absolute right-[12%] -top-[6%]">
+                    <motion.span
+                      animate={{ opacity: [0.75, 1, 0.75] }}
+                      transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                      whileTap={{ scale: 0.94 }}
+                      className="inline-flex items-center justify-center px-[9px] py-[3px] rounded-full border border-[#8f2529]/55 bg-[#f7ead9]/90 font-cormorant-infant uppercase font-semibold text-[#8f2529] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+                      style={{ fontSize: 'clamp(7.5px, 2cqi, 9px)' }}
                     >
-                      <motion.span
-                        animate={{ opacity: [0.75, 1, 0.75] }}
-                        transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                        className="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#8f2529]/55 bg-[#f7ead9] font-cormorant-infant uppercase font-semibold text-[#8f2529] tracking-[0.14em] leading-none select-none shadow-sm"
-                        style={{ fontSize: 'clamp(9px, 2.6cqi, 11.5px)' }}
-                      >
-                        Tap
-                      </motion.span>
-                    </div>
-                  )}
+                      Tap for Petals
+                    </motion.span>
+                  </div>
                 </div>
 
                 {/* Clickable Brass Deepak (Diya) with Realistic Procedural Flame */}
@@ -1044,15 +1218,15 @@ export default function EventDetailModal({ event, onClose }) {
                     <div
                       onClick={() => setIsDeepakLit(true)}
                       className="absolute pointer-events-auto cursor-pointer"
-                      style={{ left: '86%', top: '65%', transform: 'translateY(-50%)' }}
+                      style={{ left: '86%', top: '82%', transform: 'translateY(-50%)' }}
                     >
                       <motion.span
                         animate={{ opacity: [0.75, 1, 0.75] }}
                         transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                        className="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#8f2529]/55 bg-[#f7ead9] font-cormorant-infant uppercase font-semibold text-[#8f2529] tracking-[0.14em] leading-none select-none shadow-sm"
-                        style={{ fontSize: 'clamp(9px, 2.6cqi, 11.5px)' }}
+                        className="inline-flex items-center justify-center px-[11px] py-[3px] rounded-full border border-[#8f2529]/55 bg-[#f7ead9] font-cormorant-infant uppercase font-semibold text-[#8f2529] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+                        style={{ fontSize: 'clamp(8px, 2.2cqi, 10px)' }}
                       >
-                        Tap
+                        Light the Deepak
                       </motion.span>
                     </div>
                   )}
@@ -1082,7 +1256,7 @@ export default function EventDetailModal({ event, onClose }) {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-bickham font-normal text-[#8f2529] leading-none"
+                    className="font-candlescript font-normal text-[#8f2529] leading-none"
                     style={{ fontSize: 'clamp(42px, 13.5cqi, 64px)' }}
                   >
                     Mayra
@@ -1103,15 +1277,9 @@ export default function EventDetailModal({ event, onClose }) {
                     initial={{ opacity: 0, scale: 0.7 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.65, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                    className="my-2 text-[#8f2529]"
+                    className="my-2"
                   >
-                    <svg
-                      className="w-4 h-4 sm:w-5 sm:h-5"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path d="M12 3c-1.5 2.5-2.5 4.8-2.5 6.8 0 1.4.8 2.5 1.8 3-.2-.8-.3-1.7-.1-2.6.2 1 .5 1.8.8 2.5.3-.7.6-1.5.8-2.5.2.9.1 1.8-.1 2.6 1-.5 1.8-1.6 1.8-3C14.5 7.8 13.5 5.5 12 3zm-5.2 4.2c-.3 2.3.4 4.5 1.8 5.8.9.8 2 1.2 2.9 1.2-.8-.7-1.4-1.8-1.7-3.1-.7-.5-1.9-2.1-3-3.9zm10.4 0c-1.1 1.8-2.3 3.4-3 3.9-.3 1.3-.9 2.4-1.7 3.1.9 0 2-.4 2.9-1.2 1.4-1.3 2.1-3.5 1.8-5.8zM12 14.5c-.6 0-1 .4-1 1v4.5a1 1 0 102 0v-4.5c0-.6-.4-1-1-1z" />
-                    </svg>
+                    <EventFloralDivider />
                   </motion.div>
 
                   <motion.p
@@ -1183,7 +1351,7 @@ export default function EventDetailModal({ event, onClose }) {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-bickham font-normal text-[#1e2920] leading-none whitespace-nowrap"
+                    className="font-candlescript font-normal text-[#1e2920] leading-none whitespace-nowrap"
                     style={{ fontSize: 'clamp(34px, 11.2cqi, 52px)' }}
                   >
                     Haldi &amp; Carnival
@@ -1204,15 +1372,9 @@ export default function EventDetailModal({ event, onClose }) {
                     initial={{ opacity: 0, scale: 0.7 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.65, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                    className="my-2 text-[#9e2a2b]"
+                    className="my-2"
                   >
-                    <svg
-                      className="w-4 h-4 sm:w-5 sm:h-5"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path d="M12 3c-1.5 2.5-2.5 4.8-2.5 6.8 0 1.4.8 2.5 1.8 3-.2-.8-.3-1.7-.1-2.6.2 1 .5 1.8.8 2.5.3-.7.6-1.5.8-2.5.2.9.1 1.8-.1 2.6 1-.5 1.8-1.6 1.8-3C14.5 7.8 13.5 5.5 12 3zm-5.2 4.2c-.3 2.3.4 4.5 1.8 5.8.9.8 2 1.2 2.9 1.2-.8-.7-1.4-1.8-1.7-3.1-.7-.5-1.9-2.1-3-3.9zm10.4 0c-1.1 1.8-2.3 3.4-3 3.9-.3 1.3-.9 2.4-1.7 3.1.9 0 2-.4 2.9-1.2 1.4-1.3 2.1-3.5 1.8-5.8zM12 14.5c-.6 0-1 .4-1 1v4.5a1 1 0 102 0v-4.5c0-.6-.4-1-1-1z" />
-                    </svg>
+                    <EventFloralDivider />
                   </motion.div>
 
                   <motion.p
@@ -1242,6 +1404,26 @@ export default function EventDetailModal({ event, onClose }) {
             {event.id === 'wedding-reception' && (
               <>
                 <PinkPetalsShower />
+                <PetalBurstLayer bursts={petalBursts} />
+
+                {/* Minimal Pill-Shaped "TAP FOR PETALS" Button near the Sun */}
+                <div
+                  onClick={triggerPetalBundle}
+                  className="absolute z-20 cursor-pointer pointer-events-auto"
+                  style={{ left: '22%', top: '20.5%', transform: 'translate(-50%, -50%)' }}
+                  title="Tap for pink petals"
+                >
+                  <motion.span
+                    animate={{ opacity: [0.75, 1, 0.75] }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                    whileTap={{ scale: 0.94 }}
+                    className="inline-flex items-center justify-center px-[9px] py-[3px] rounded-full border border-[#7a1f24]/55 bg-[#f7ead9]/90 font-cormorant-infant uppercase font-semibold text-[#7a1f24] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+                    style={{ fontSize: 'clamp(7.5px, 2cqi, 9px)' }}
+                  >
+                    Tap for Petals
+                  </motion.span>
+                </div>
+
                 <div
                   className="absolute inset-x-0 z-10 flex flex-col items-center text-center px-4 pointer-events-none"
                   style={{ top: '25.5%' }}
@@ -1250,7 +1432,7 @@ export default function EventDetailModal({ event, onClose }) {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-bickham font-normal text-[#7a1f24] leading-none whitespace-nowrap"
+                    className="font-candlescript font-normal text-[#7a1f24] leading-none whitespace-nowrap"
                     style={{ fontSize: 'clamp(30px, 10cqi, 46px)' }}
                   >
                     Wedding Reception
@@ -1271,15 +1453,9 @@ export default function EventDetailModal({ event, onClose }) {
                     initial={{ opacity: 0, scale: 0.7 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.65, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                    className="my-2 text-[#9e2a2b]"
+                    className="my-2"
                   >
-                    <svg
-                      className="w-4 h-4 sm:w-5 sm:h-5"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path d="M12 3c-1.5 2.5-2.5 4.8-2.5 6.8 0 1.4.8 2.5 1.8 3-.2-.8-.3-1.7-.1-2.6.2 1 .5 1.8.8 2.5.3-.7.6-1.5.8-2.5.2.9.1 1.8-.1 2.6 1-.5 1.8-1.6 1.8-3C14.5 7.8 13.5 5.5 12 3zm-5.2 4.2c-.3 2.3.4 4.5 1.8 5.8.9.8 2 1.2 2.9 1.2-.8-.7-1.4-1.8-1.7-3.1-.7-.5-1.9-2.1-3-3.9zm10.4 0c-1.1 1.8-2.3 3.4-3 3.9-.3 1.3-.9 2.4-1.7 3.1.9 0 2-.4 2.9-1.2 1.4-1.3 2.1-3.5 1.8-5.8zM12 14.5c-.6 0-1 .4-1 1v4.5a1 1 0 102 0v-4.5c0-.6-.4-1-1-1z" />
-                    </svg>
+                    <EventFloralDivider />
                   </motion.div>
 
                   <motion.p
@@ -1341,10 +1517,10 @@ export default function EventDetailModal({ event, onClose }) {
                       <motion.span
                         animate={{ opacity: [0.75, 1, 0.75] }}
                         transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                        className="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#7a1f24]/55 bg-[#f7ead9]/90 font-cormorant-infant uppercase font-semibold text-[#7a1f24] tracking-[0.14em] leading-none select-none shadow-sm"
-                        style={{ fontSize: 'clamp(9px, 2.6cqi, 11.5px)' }}
+                        className="inline-flex items-center justify-center px-[11px] py-[3px] rounded-full border border-[#7a1f24]/55 bg-[#f7ead9]/90 font-cormorant-infant uppercase font-semibold text-[#7a1f24] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+                        style={{ fontSize: 'clamp(8px, 2.2cqi, 10px)' }}
                       >
-                        Tap
+                        Bless with Agni
                       </motion.span>
                     </div>
                   )}
@@ -1409,7 +1585,7 @@ export default function EventDetailModal({ event, onClose }) {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-bickham font-normal text-[#7a1f24] leading-none whitespace-nowrap"
+                    className="font-candlescript font-normal text-[#7a1f24] leading-none whitespace-nowrap"
                     style={{ fontSize: 'clamp(34px, 11.2cqi, 52px)' }}
                   >
                     Farewell Brunch
@@ -1430,15 +1606,9 @@ export default function EventDetailModal({ event, onClose }) {
                     initial={{ opacity: 0, scale: 0.7 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.65, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                    className="my-2 text-[#9e2a2b]"
+                    className="my-2"
                   >
-                    <svg
-                      className="w-4 h-4 sm:w-5 sm:h-5"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path d="M12 3c-1.5 2.5-2.5 4.8-2.5 6.8 0 1.4.8 2.5 1.8 3-.2-.8-.3-1.7-.1-2.6.2 1 .5 1.8.8 2.5.3-.7.6-1.5.8-2.5.2.9.1 1.8-.1 2.6 1-.5 1.8-1.6 1.8-3C14.5 7.8 13.5 5.5 12 3zm-5.2 4.2c-.3 2.3.4 4.5 1.8 5.8.9.8 2 1.2 2.9 1.2-.8-.7-1.4-1.8-1.7-3.1-.7-.5-1.9-2.1-3-3.9zm10.4 0c-1.1 1.8-2.3 3.4-3 3.9-.3 1.3-.9 2.4-1.7 3.1.9 0 2-.4 2.9-1.2 1.4-1.3 2.1-3.5 1.8-5.8zM12 14.5c-.6 0-1 .4-1 1v4.5a1 1 0 102 0v-4.5c0-.6-.4-1-1-1z" />
-                    </svg>
+                    <EventFloralDivider />
                   </motion.div>
 
                   <motion.p

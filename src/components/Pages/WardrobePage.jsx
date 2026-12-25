@@ -160,17 +160,18 @@ export default function WardrobePage() {
             className="absolute pointer-events-none"
             style={{
               left: '50%',
-              top: '62%',
+              top: '57%',
               transform: 'translate(-50%, -50%)',
             }}
           >
             <motion.span
               animate={{ opacity: [0.75, 1, 0.75] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#9a7b3e]/75 bg-[#f4e8d7] font-cormorant-infant uppercase font-semibold text-[#8b6f38] tracking-[0.14em] leading-none select-none shadow-sm"
-              style={{ fontSize: 'clamp(9px, 2.6cqi, 11.5px)' }}
+              className="inline-flex flex-col items-center justify-center text-center px-2.5 py-1 rounded-full border border-[#9a7b3e]/75 bg-[#f4e8d7] font-cormorant-infant uppercase font-semibold text-[#8b6f38] tracking-[0.11em] leading-[1.15] select-none shadow-sm whitespace-nowrap"
+              style={{ fontSize: 'clamp(7.5px, 2.15cqi, 9.5px)' }}
             >
-              Tap
+              <span>Greet the</span>
+              <span>Couple</span>
             </motion.span>
           </div>
         )}
