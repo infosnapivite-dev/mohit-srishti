@@ -91,8 +91,12 @@ export default function CountdownPage() {
       {EVENTS.map((ev, index) => (
         <div
           key={ev.id}
-          onClick={() => setSelectedEvent(ev)}
-          className="absolute w-[78%] h-[8%] flex flex-col items-center justify-center text-center cursor-pointer pointer-events-auto"
+          onClick={() => {
+            if (!selectedEvent) setSelectedEvent(ev);
+          }}
+          className={`absolute w-[78%] h-[8%] flex flex-col items-center justify-center text-center ${
+            selectedEvent ? 'pointer-events-none' : 'cursor-pointer pointer-events-auto'
+          }`}
           style={{
             left: '50%',
             top: ev.top,

@@ -1098,23 +1098,27 @@ export default function EventDetailModal({ event, onClose }) {
                 </div>
 
                 {/* Minimal Pill-Shaped Twinkle Stars Indicator in Right Night Sky (boosts stars glow for 1.4s) */}
-                {!isStarsBoosted && (
-                  <div
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setIsStarsBoosted(true);
-                    }}
-                    className="absolute z-20 cursor-pointer pointer-events-auto"
-                    style={{ right: '8%', top: '44%' }}
+                <button
+                  type="button"
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (!isStarsBoosted) setIsStarsBoosted(true);
+                  }}
+                  className={`absolute z-20 transition-opacity duration-200 ${
+                    isStarsBoosted
+                      ? 'opacity-0 pointer-events-none'
+                      : 'opacity-100 cursor-pointer pointer-events-auto'
+                  }`}
+                  style={{ right: '8%', top: '44%' }}
+                >
+                  <motion.span
+                    className="inline-flex items-center justify-center px-[11px] pt-[4.5px] pb-[2.5px] rounded-full border border-[#ffe46b]/85 bg-[#121c36]/95 font-cormorant-infant uppercase font-bold text-[#ffe46b] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+                    style={{ fontSize: 'clamp(9px, 2.5cqi, 11px)' }}
                   >
-                    <motion.span
-                      className="inline-flex items-center justify-center px-[11px] pt-[4.5px] pb-[2.5px] rounded-full border border-[#ffe46b]/85 bg-[#121c36]/95 font-cormorant-infant uppercase font-bold text-[#ffe46b] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
-                      style={{ fontSize: 'clamp(9px, 2.5cqi, 11px)' }}
-                    >
-                      Twinkle Stars
-                    </motion.span>
-                  </div>
-                )}
+                    Twinkle Stars
+                  </motion.span>
+                </button>
 
                 {/* Minimal Pill-Shaped Light the Night Indicator near Bottom-Right Candles (hides after click) */}
                 {!showSangeet2 && (
