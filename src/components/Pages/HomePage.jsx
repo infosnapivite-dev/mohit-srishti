@@ -248,7 +248,7 @@ export default function HomePage({ isVideoReady = true, isOpeningStarted = false
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-x-0 z-20 flex justify-center pointer-events-none"
-          style={{ bottom: '8%' }}
+          style={{ bottom: 'calc(8% - 3px)' }}
         >
           <div className="inline-flex flex-col items-center gap-0.5 drop-shadow-[0_1px_2px_rgba(244,236,225,0.9)]">
             <motion.span
