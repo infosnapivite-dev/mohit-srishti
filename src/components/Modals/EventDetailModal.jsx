@@ -1050,8 +1050,8 @@ export default function EventDetailModal({ event, onClose }) {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-candlescript font-normal text-white leading-none whitespace-nowrap"
-                    style={{ fontSize: 'clamp(36px, 11.8cqi, 56px)' }}
+                    className="font-candlescript font-normal text-white leading-[1.15] whitespace-nowrap px-2"
+                    style={{ fontSize: 'clamp(30px, 10.2cqi, 48px)' }}
                   >
                     Milni &amp; Sangeet
                   </motion.h1>
