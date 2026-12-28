@@ -293,10 +293,8 @@ export default function RsvpPage() {
         {!isPlaying && (
           <div className="absolute left-[15%] top-[18%] pointer-events-none">
             <motion.span
-              animate={{ opacity: [0.75, 1, 0.75] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#9a7b3e]/65 bg-[#f4e8d7] font-cormorant-infant uppercase font-semibold text-[#8b6f38] tracking-[0.14em] leading-none select-none shadow-sm whitespace-nowrap"
-              style={{ fontSize: 'clamp(9px, 2.6cqi, 11.5px)' }}
+              className="inline-flex items-center justify-center px-3 pt-[5px] pb-[3px] rounded-full border border-[#9a7b3e]/90 bg-[#f4e8d7] font-cormorant-infant uppercase font-bold text-[#8b6f38] tracking-[0.14em] leading-none select-none shadow-sm whitespace-nowrap"
+              style={{ fontSize: 'clamp(10px, 2.85cqi, 12.5px)' }}
             >
               Tap to animate
             </motion.span>

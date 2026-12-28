@@ -165,10 +165,8 @@ export default function WardrobePage() {
             }}
           >
             <motion.span
-              animate={{ opacity: [0.75, 1, 0.75] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="inline-flex flex-col items-center justify-center text-center px-2.5 py-1 rounded-full border border-[#9a7b3e]/75 bg-[#f4e8d7] font-cormorant-infant uppercase font-semibold text-[#8b6f38] tracking-[0.11em] leading-[1.15] select-none shadow-sm whitespace-nowrap"
-              style={{ fontSize: 'clamp(7.5px, 2.15cqi, 9.5px)' }}
+              className="inline-flex flex-col items-center justify-center text-center px-2.5 pt-[5px] pb-[3.5px] rounded-full border border-[#9a7b3e]/90 bg-[#f4e8d7] font-cormorant-infant uppercase font-bold text-[#8b6f38] tracking-[0.11em] leading-[1.15] select-none shadow-sm whitespace-nowrap"
+              style={{ fontSize: 'clamp(8.5px, 2.4cqi, 10.5px)' }}
             >
               <span>Greet the</span>
               <span>Couple</span>

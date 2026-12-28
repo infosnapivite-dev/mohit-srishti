@@ -205,10 +205,8 @@ function HaldiHummingbird() {
           style={{ left: '50%', bottom: '105%', transform: 'translateX(-50%)' }}
         >
           <motion.span
-            animate={{ opacity: [0.75, 1, 0.75] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="inline-flex items-center justify-center px-[10px] py-[3px] rounded-full border border-[#1e2920]/45 bg-[#e6f3fa]/90 font-cormorant-infant uppercase font-semibold text-[#1e2920] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
-            style={{ fontSize: 'clamp(7.5px, 2.15cqi, 9.5px)' }}
+            className="inline-flex items-center justify-center px-[10px] pt-[4.5px] pb-[2.5px] rounded-full border border-[#1e2920]/75 bg-[#e6f3fa] font-cormorant-infant uppercase font-bold text-[#1e2920] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+            style={{ fontSize: 'clamp(8.5px, 2.4cqi, 10.5px)' }}
           >
             Wings of Haldi
           </motion.span>
@@ -605,10 +603,8 @@ function FarewellPondCanvas() {
           style={{ left: '44%', bottom: '4%', transform: 'translateX(-50%)' }}
         >
           <motion.span
-            animate={{ opacity: [0.75, 1, 0.75] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="inline-flex items-center justify-center px-[11px] py-[3px] rounded-full border border-[#f4ece1]/75 bg-[#3e586e]/75 backdrop-blur-[2px] font-cormorant-infant uppercase font-semibold text-[#f7ead9] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
-            style={{ fontSize: 'clamp(8px, 2.2cqi, 10px)' }}
+            className="inline-flex items-center justify-center px-[11px] pt-[4.5px] pb-[2.5px] rounded-full border border-[#f4ece1]/90 bg-[#3e586e]/95 backdrop-blur-[2px] font-cormorant-infant uppercase font-bold text-[#f7ead9] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+            style={{ fontSize: 'clamp(9px, 2.5cqi, 11px)' }}
           >
             Tap for Ripples
           </motion.span>
@@ -1112,10 +1108,8 @@ export default function EventDetailModal({ event, onClose }) {
                     style={{ right: '8%', top: '44%' }}
                   >
                     <motion.span
-                      animate={{ opacity: [0.75, 1, 0.75] }}
-                      transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                      className="inline-flex items-center justify-center px-[11px] py-[3px] rounded-full border border-[#ffe46b]/65 bg-[#121c36]/80 font-cormorant-infant uppercase font-semibold text-[#ffe46b] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
-                      style={{ fontSize: 'clamp(8px, 2.2cqi, 10px)' }}
+                      className="inline-flex items-center justify-center px-[11px] pt-[4.5px] pb-[2.5px] rounded-full border border-[#ffe46b]/85 bg-[#121c36]/95 font-cormorant-infant uppercase font-bold text-[#ffe46b] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+                      style={{ fontSize: 'clamp(9px, 2.5cqi, 11px)' }}
                     >
                       Twinkle Stars
                     </motion.span>
@@ -1129,10 +1123,8 @@ export default function EventDetailModal({ event, onClose }) {
                     style={{ right: '6%', bottom: '15%' }}
                   >
                     <motion.span
-                      animate={{ opacity: [0.75, 1, 0.75] }}
-                      transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                      className="inline-flex items-center justify-center px-[11px] py-[3px] rounded-full border border-[#ffe46b]/65 bg-[#121c36]/80 font-cormorant-infant uppercase font-semibold text-[#ffe46b] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
-                      style={{ fontSize: 'clamp(8px, 2.2cqi, 10px)' }}
+                      className="inline-flex items-center justify-center px-[11px] pt-[4.5px] pb-[2.5px] rounded-full border border-[#ffe46b]/85 bg-[#121c36]/95 font-cormorant-infant uppercase font-bold text-[#ffe46b] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+                      style={{ fontSize: 'clamp(9px, 2.5cqi, 11px)' }}
                     >
                       Light the Night
                     </motion.span>
@@ -1189,11 +1181,9 @@ export default function EventDetailModal({ event, onClose }) {
                 >
                   <div className="absolute right-[12%] -top-[6%]">
                     <motion.span
-                      animate={{ opacity: [0.75, 1, 0.75] }}
-                      transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
                       whileTap={{ scale: 0.94 }}
-                      className="inline-flex items-center justify-center px-[9px] py-[3px] rounded-full border border-[#8f2529]/55 bg-[#f7ead9]/90 font-cormorant-infant uppercase font-semibold text-[#8f2529] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
-                      style={{ fontSize: 'clamp(7.5px, 2cqi, 9px)' }}
+                      className="inline-flex items-center justify-center px-[9px] pt-[4.5px] pb-[2.5px] rounded-full border border-[#8f2529]/80 bg-[#f7ead9] font-cormorant-infant uppercase font-bold text-[#8f2529] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+                      style={{ fontSize: 'clamp(8.5px, 2.3cqi, 10px)' }}
                     >
                       Tap for Petals
                     </motion.span>
@@ -1221,10 +1211,8 @@ export default function EventDetailModal({ event, onClose }) {
                       style={{ left: '86%', top: '82%', transform: 'translateY(-50%)' }}
                     >
                       <motion.span
-                        animate={{ opacity: [0.75, 1, 0.75] }}
-                        transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                        className="inline-flex items-center justify-center px-[11px] py-[3px] rounded-full border border-[#8f2529]/55 bg-[#f7ead9] font-cormorant-infant uppercase font-semibold text-[#8f2529] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
-                        style={{ fontSize: 'clamp(8px, 2.2cqi, 10px)' }}
+                        className="inline-flex items-center justify-center px-[11px] pt-[4.5px] pb-[2.5px] rounded-full border border-[#8f2529]/80 bg-[#f7ead9] font-cormorant-infant uppercase font-bold text-[#8f2529] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+                        style={{ fontSize: 'clamp(9px, 2.5cqi, 11px)' }}
                       >
                         Light the Deepak
                       </motion.span>
@@ -1414,11 +1402,9 @@ export default function EventDetailModal({ event, onClose }) {
                   title="Tap for pink petals"
                 >
                   <motion.span
-                    animate={{ opacity: [0.75, 1, 0.75] }}
-                    transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
                     whileTap={{ scale: 0.94 }}
-                    className="inline-flex items-center justify-center px-[9px] py-[3px] rounded-full border border-[#7a1f24]/55 bg-[#f7ead9]/90 font-cormorant-infant uppercase font-semibold text-[#7a1f24] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
-                    style={{ fontSize: 'clamp(7.5px, 2cqi, 9px)' }}
+                    className="inline-flex items-center justify-center px-[9px] pt-[4.5px] pb-[2.5px] rounded-full border border-[#7a1f24]/80 bg-[#f7ead9] font-cormorant-infant uppercase font-bold text-[#7a1f24] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+                    style={{ fontSize: 'clamp(8.5px, 2.3cqi, 10px)' }}
                   >
                     Tap for Petals
                   </motion.span>
@@ -1515,10 +1501,8 @@ export default function EventDetailModal({ event, onClose }) {
                       style={{ left: '50%', top: '92%', transform: 'translateX(-50%)' }}
                     >
                       <motion.span
-                        animate={{ opacity: [0.75, 1, 0.75] }}
-                        transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                        className="inline-flex items-center justify-center px-[11px] py-[3px] rounded-full border border-[#7a1f24]/55 bg-[#f7ead9]/90 font-cormorant-infant uppercase font-semibold text-[#7a1f24] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
-                        style={{ fontSize: 'clamp(8px, 2.2cqi, 10px)' }}
+                        className="inline-flex items-center justify-center px-[11px] pt-[4.5px] pb-[2.5px] rounded-full border border-[#7a1f24]/80 bg-[#f7ead9] font-cormorant-infant uppercase font-bold text-[#7a1f24] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
+                        style={{ fontSize: 'clamp(9px, 2.5cqi, 11px)' }}
                       >
                         Bless with Agni
                       </motion.span>
