@@ -67,6 +67,9 @@ export default function App() {
       farewellLeftPlant,
       farewellRightPlant,
     ]);
+    if (typeof document !== 'undefined' && document.fonts?.load) {
+      document.fonts.load('1em Candlescript').catch(() => {});
+    }
   }, []);
 
   // Initialize Lenis + fixed page-by-page scroll on the mobile scroll container once envelope is opened

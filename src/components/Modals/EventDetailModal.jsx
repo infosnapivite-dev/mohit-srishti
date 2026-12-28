@@ -14,6 +14,26 @@ import farewellBg from '../../assets/events/farewell.webp';
 import farewellLeftPlant from '../../assets/events/farewell left plant.webp';
 import farewellRightPlant from '../../assets/events/farewell right plant.webp';
 
+const EventHeading = ({ colorClass, fontSize, children }) => (
+  <div className="-my-4 overflow-visible">
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+      className="py-4 px-10 overflow-visible"
+    >
+      <h1
+        className={`font-candlescript font-normal ${colorClass} leading-[1.7] whitespace-nowrap overflow-visible`}
+        style={{ fontSize }}
+      >
+        {'\u00A0'}
+        {children}
+        {'\u00A0'}
+      </h1>
+    </motion.div>
+  </div>
+);
+
 const EVENT_BG_MAP = {
   mayra: mayraBg,
   'milni-sangeet': sangeetBg2,
@@ -1043,18 +1063,15 @@ export default function EventDetailModal({ event, onClose }) {
 
                 {/* Milni & Sangeet Typography Overlay */}
                 <div
-                  className="absolute inset-x-0 z-10 flex flex-col items-center text-center px-4 pointer-events-none"
+                  className="absolute inset-x-0 z-30 flex flex-col items-center text-center px-4 pointer-events-none"
                   style={{ top: '13%' }}
                 >
-                  <motion.h1
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-candlescript font-normal text-white leading-[1.15] whitespace-nowrap px-2"
-                    style={{ fontSize: 'clamp(30px, 10.2cqi, 48px)' }}
+                  <EventHeading
+                    colorClass="text-white"
+                    fontSize="clamp(30px, 10.2cqi, 48px)"
                   >
                     Milni &amp; Sangeet
-                  </motion.h1>
+                  </EventHeading>
 
                   <motion.p
                     initial={{ opacity: 0, y: 10 }}
@@ -1241,18 +1258,15 @@ export default function EventDetailModal({ event, onClose }) {
 
                 {/* Mayra Heading, Subtitle, Flower Icon, Date & Time */}
                 <div
-                  className="absolute inset-x-0 flex flex-col items-center text-center px-4 pointer-events-none"
+                  className="absolute inset-x-0 z-30 flex flex-col items-center text-center px-4 pointer-events-none"
                   style={{ top: '12%' }}
                 >
-                  <motion.h1
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-candlescript font-normal text-[#8f2529] leading-none"
-                    style={{ fontSize: 'clamp(42px, 13.5cqi, 64px)' }}
+                  <EventHeading
+                    colorClass="text-[#8f2529]"
+                    fontSize="clamp(42px, 13.5cqi, 64px)"
                   >
                     Mayra
-                  </motion.h1>
+                  </EventHeading>
 
                   <motion.p
                     initial={{ opacity: 0, y: 10 }}
@@ -1336,18 +1350,15 @@ export default function EventDetailModal({ event, onClose }) {
 
                 {/* Haldi & Carnival Typography */}
                 <div
-                  className="absolute inset-x-0 z-10 flex flex-col items-center text-center px-4 pointer-events-none"
+                  className="absolute inset-x-0 z-30 flex flex-col items-center text-center px-4 pointer-events-none"
                   style={{ top: '25.5%' }}
                 >
-                  <motion.h1
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-candlescript font-normal text-[#1e2920] leading-none whitespace-nowrap"
-                    style={{ fontSize: 'clamp(34px, 11.2cqi, 52px)' }}
+                  <EventHeading
+                    colorClass="text-[#1e2920]"
+                    fontSize="clamp(34px, 11.2cqi, 52px)"
                   >
                     Haldi &amp; Carnival
-                  </motion.h1>
+                  </EventHeading>
 
                   <motion.p
                     initial={{ opacity: 0, y: 10 }}
@@ -1415,18 +1426,15 @@ export default function EventDetailModal({ event, onClose }) {
                 </div>
 
                 <div
-                  className="absolute inset-x-0 z-10 flex flex-col items-center text-center px-4 pointer-events-none"
+                  className="absolute inset-x-0 z-30 flex flex-col items-center text-center px-4 pointer-events-none"
                   style={{ top: '25.5%' }}
                 >
-                  <motion.h1
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-candlescript font-normal text-[#7a1f24] leading-none whitespace-nowrap"
-                    style={{ fontSize: 'clamp(30px, 10cqi, 46px)' }}
+                  <EventHeading
+                    colorClass="text-[#7a1f24]"
+                    fontSize="clamp(30px, 10cqi, 46px)"
                   >
                     Wedding Reception
-                  </motion.h1>
+                  </EventHeading>
 
                   <motion.p
                     initial={{ opacity: 0, y: 10 }}
@@ -1566,18 +1574,15 @@ export default function EventDetailModal({ event, onClose }) {
 
                 {/* Farewell Brunch Typography */}
                 <div
-                  className="absolute inset-x-0 z-10 flex flex-col items-center text-center px-4 pointer-events-none"
+                  className="absolute inset-x-0 z-30 flex flex-col items-center text-center px-4 pointer-events-none"
                   style={{ top: '8.5%' }}
                 >
-                  <motion.h1
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-candlescript font-normal text-[#7a1f24] leading-none whitespace-nowrap"
-                    style={{ fontSize: 'clamp(34px, 11.2cqi, 52px)' }}
+                  <EventHeading
+                    colorClass="text-[#7a1f24]"
+                    fontSize="clamp(34px, 11.2cqi, 52px)"
                   >
                     Farewell Brunch
-                  </motion.h1>
+                  </EventHeading>
 
                   <motion.p
                     initial={{ opacity: 0, y: 10 }}

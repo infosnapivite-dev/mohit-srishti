@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
 import homeVideo from '../../assets/page 1.webm';
 import ganeshImg from '../../assets/ganesh ji.webp';
 import heroLogoImg from '../../assets/hero logo.webp';
@@ -8,6 +9,7 @@ export default function HomePage({ isVideoReady = true, isOpeningStarted = false
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const [showContent, setShowContent] = useState(false);
+  const [isVideoEnded, setIsVideoEnded] = useState(false);
 
   const paintFrameToCanvas = () => {
     const video = videoRef.current;
@@ -51,6 +53,7 @@ export default function HomePage({ isVideoReady = true, isOpeningStarted = false
     if (!video) return;
 
     if (isVideoReady) {
+      setIsVideoEnded(false);
       try {
         video.currentTime = 0;
       } catch (e) { }
@@ -73,6 +76,7 @@ export default function HomePage({ isVideoReady = true, isOpeningStarted = false
         video.currentTime = 0;
       } catch (e) { }
       setShowContent(false);
+      setIsVideoEnded(false);
     }
   }, [isVideoReady, isOpeningStarted]);
 
@@ -95,6 +99,7 @@ export default function HomePage({ isVideoReady = true, isOpeningStarted = false
             video.currentTime = video.duration - 0.08;
           } catch (e) { }
           paintFrameToCanvas();
+          setIsVideoEnded(true);
           return;
         }
       }
@@ -131,6 +136,7 @@ export default function HomePage({ isVideoReady = true, isOpeningStarted = false
       } catch (e) { }
       video.pause();
     }
+    setIsVideoEnded(true);
   };
 
   return (
@@ -234,6 +240,33 @@ export default function HomePage({ isVideoReady = true, isOpeningStarted = false
           </span>
         </motion.h1>
       </div>
+
+      {/* Bottom Center Scroll Indicator (Reveals after intro video completes) */}
+      {isVideoEnded && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-x-0 z-20 flex justify-center pointer-events-none"
+          style={{ bottom: '8%' }}
+        >
+          <div className="inline-flex flex-col items-center gap-0.5 drop-shadow-[0_1px_2px_rgba(244,236,225,0.9)]">
+            <motion.span
+              animate={{ y: [0, 3, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="inline-flex items-center justify-center"
+            >
+              <ChevronDown className="w-4 h-4 text-[#7d2125]" strokeWidth={2.2} />
+            </motion.span>
+            <span
+              className="font-cormorant-infant uppercase font-bold text-[#7d2125] tracking-[0.18em] leading-none"
+              style={{ fontSize: 'clamp(9.5px, 2.7cqi, 11.5px)' }}
+            >
+              Scroll
+            </span>
+          </div>
+        </motion.div>
+      )}
     </section>
   );
 }
