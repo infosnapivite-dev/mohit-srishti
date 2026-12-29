@@ -211,13 +211,18 @@
      Decreases text, elements, and card sizes by 35% (0.65x) within overlay containers on desktop
      while keeping section boundaries exact so scrolling stops precisely at the Thank You page. */
   .desktop-page-overlay {
-    transform: scale(0.65);
+    transform: translateY(38px) scale(0.88);
     transform-origin: top center;
   }
 
   .desktop-events-overlay {
     transform: scale(0.70);
     transform-origin: top center;
+  }
+
+  .desktop-warm-regards-tap {
+    left: 11% !important;
+    top: 34% !important;
   }
 }
 

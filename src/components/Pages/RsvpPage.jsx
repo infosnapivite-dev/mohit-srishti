@@ -291,7 +291,7 @@ export default function RsvpPage() {
 
         {/* Minimal Pill-Shaped "TAP" Indication above the left tree */}
         {!isPlaying && (
-          <div className="absolute left-[15%] top-[18%] pointer-events-none">
+          <div className="absolute left-[15%] top-[18%] pointer-events-none desktop-warm-regards-tap">
             <motion.span
               className="inline-flex items-center justify-center px-3 pt-[5px] pb-[3px] rounded-full border border-[#9a7b3e]/90 bg-[#f4e8d7] font-cormorant-infant uppercase font-bold text-[#8b6f38] tracking-[0.14em] leading-none select-none shadow-sm whitespace-nowrap"
               style={{ fontSize: 'clamp(10px, 2.85cqi, 12.5px)' }}
