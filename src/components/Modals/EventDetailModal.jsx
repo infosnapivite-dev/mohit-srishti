@@ -3,8 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import mayraBg from '../../assets/events/mayra.webp';
 import mayraFlowerTail from '../../assets/events/mayra flower tail.webp';
-import sangeetBg1 from '../../assets/events/sangeet 1.webp';
-import sangeetBg2 from '../../assets/events/sangeet 2.webp';
+import sangeetVideo from '../../assets/events/sangeet.mp4';
 import haldiBg from '../../assets/events/haldi.webp';
 import haldiBird from '../../assets/events/haldi bird.webp';
 import haldiTail1 from '../../assets/events/haldi flower tail 1.webp';
@@ -36,11 +35,100 @@ const EventHeading = ({ colorClass, fontSize, children }) => (
 
 const EVENT_BG_MAP = {
   mayra: mayraBg,
-  'milni-sangeet': sangeetBg2,
   'haldi-carnival': haldiBg,
   'wedding-reception': weddingBg,
   'farewell-brunch': farewellBg,
 };
+
+function SangeetVideoBackground() {
+  const videoRef = useRef(null);
+  const canvasRef = useRef(null);
+
+  const paintFrame = () => {
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    if (video && canvas && video.videoWidth > 0) {
+      if (canvas.width !== video.videoWidth) {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+      }
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      }
+    }
+  };
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    try {
+      video.currentTime = 0;
+    } catch (e) { }
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        video.muted = true;
+        video.play().catch(() => { });
+      });
+    }
+
+    let animId;
+    const syncFrame = () => {
+      if (!video.paused) {
+        paintFrame();
+      }
+      if (video.duration > 0 && video.currentTime >= video.duration - 0.08) {
+        video.pause();
+        try {
+          video.currentTime = video.duration - 0.08;
+        } catch (e) { }
+        paintFrame();
+        return;
+      }
+      animId = requestAnimationFrame(syncFrame);
+    };
+
+    animId = requestAnimationFrame(syncFrame);
+    return () => {
+      if (animId) cancelAnimationFrame(animId);
+    };
+  }, []);
+
+  const handleEnded = () => {
+    const video = videoRef.current;
+    if (video && video.duration > 0) {
+      try {
+        video.currentTime = Math.max(0, video.duration - 0.08);
+      } catch (e) { }
+      video.pause();
+      paintFrame();
+    }
+  };
+
+  return (
+    <div className="absolute inset-0 w-full h-full bg-[#091124] pointer-events-none">
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full object-fill pointer-events-none"
+      />
+      <video
+        ref={videoRef}
+        src={sangeetVideo}
+        autoPlay
+        playsInline
+        muted
+        loop={false}
+        preload="auto"
+        onSeeked={paintFrame}
+        onEnded={handleEnded}
+        className="absolute inset-0 w-full h-full object-fill pointer-events-none gpu-accelerated"
+      />
+    </div>
+  );
+}
 
 const EventFloralDivider = () => (
   <svg
@@ -233,84 +321,6 @@ function HaldiHummingbird() {
         </div>
       )}
     </motion.div>
-  );
-}
-
-const randomSkyStar = () => {
-  // Keep stars in the night sky (top 6%–42%, left 7%–93%), avoiding palace dome silhouette
-  let left = 7 + Math.random() * 86;
-  let top = 6 + Math.random() * 36;
-  if (top > 32 && left > 18 && left < 64) {
-    top = 8 + Math.random() * 22;
-  }
-  return { left: `${left.toFixed(1)}%`, top: `${top.toFixed(1)}%` };
-};
-
-function SangeetTwinkleStars({ boosted = false }) {
-  const [stars, setStars] = useState(() =>
-    Array.from({ length: 5 }, (_, idx) => ({
-      id: idx,
-      tick: 0,
-      delay: idx * 0.45,
-      ...randomSkyStar(),
-    }))
-  );
-
-  const relocateStar = (id) => {
-    setStars((prev) =>
-      prev.map((s) =>
-        s.id === id
-          ? { ...s, tick: s.tick + 1, delay: boosted ? 0.05 : 0.2, ...randomSkyStar() }
-          : s
-      )
-    );
-  };
-
-  return (
-    <div className="absolute inset-0 pointer-events-none z-10">
-      {stars.map((star) => (
-        <motion.div
-          key={`${star.id}-${star.tick}`}
-          initial={{ opacity: 0, scale: 0.3 }}
-          animate={{
-            opacity: [0, 0.95, 0],
-            scale: [0.3, 1.15, 0.3],
-          }}
-          transition={{
-            duration: boosted ? 1.0 : 2.0,
-            delay: boosted ? 0.05 : star.delay,
-            ease: 'easeInOut',
-          }}
-          onAnimationComplete={() => relocateStar(star.id)}
-          className="absolute pointer-events-none flex items-center justify-center"
-          style={{
-            left: star.left,
-            top: star.top,
-            width: boosted ? 'calc(4.5cqi + 2px)' : '4.5cqi',
-            height: boosted ? 'calc(4.5cqi + 2px)' : '4.5cqi',
-            transform: 'translate(-50%, -50%)',
-            mixBlendMode: 'screen',
-          }}
-        >
-          <svg viewBox="0 0 40 40" className="w-full h-full">
-            <defs>
-              <linearGradient id={`ray-h-${star.id}`} x1="0%" y1="50%" x2="100%" y2="50%">
-                <stop offset="0%" stopColor="#ffbf24" stopOpacity="0" />
-                <stop offset="50%" stopColor="#ffe46b" stopOpacity="1" />
-                <stop offset="100%" stopColor="#ffbf24" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id={`ray-v-${star.id}`} x1="50%" y1="0%" x2="50%" y2="100%">
-                <stop offset="0%" stopColor="#ffbf24" stopOpacity="0" />
-                <stop offset="50%" stopColor="#ffe46b" stopOpacity="1" />
-                <stop offset="100%" stopColor="#ffbf24" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <polygon points="2,20 20,18.7 38,20 20,21.3" fill={`url(#ray-h-${star.id})`} />
-            <polygon points="20,2 21.3,20 20,38 18.7,20" fill={`url(#ray-v-${star.id})`} />
-          </svg>
-        </motion.div>
-      ))}
-    </div>
   );
 }
 
@@ -934,20 +944,16 @@ function DeepakFlameCanvas() {
 }
 
 export default function EventDetailModal({ event, onClose }) {
-  const [showSangeet2, setShowSangeet2] = useState(false);
   const [isMayraAnimated, setIsMayraAnimated] = useState(false);
   const [isDeepakLit, setIsDeepakLit] = useState(false);
   const [isHawanLit, setIsHawanLit] = useState(false);
-  const [isStarsBoosted, setIsStarsBoosted] = useState(false);
   const [petalBursts, setPetalBursts] = useState([]);
   const [mayraPetalBursts, setMayraPetalBursts] = useState([]);
 
   useEffect(() => {
-    setShowSangeet2(false);
     setIsMayraAnimated(false);
     setIsDeepakLit(false);
     setIsHawanLit(false);
-    setIsStarsBoosted(false);
     setPetalBursts([]);
     setMayraPetalBursts([]);
   }, [event?.id]);
@@ -993,12 +999,6 @@ export default function EventDetailModal({ event, onClose }) {
   };
 
   useEffect(() => {
-    if (!isStarsBoosted) return;
-    const timer = setTimeout(() => setIsStarsBoosted(false), 1400);
-    return () => clearTimeout(timer);
-  }, [isStarsBoosted]);
-
-  useEffect(() => {
     if (!isMayraAnimated) return;
     const timer = setTimeout(() => {
       setIsMayraAnimated(false);
@@ -1025,42 +1025,25 @@ export default function EventDetailModal({ event, onClose }) {
         >
           {/* Full-Page Event Background Artwork */}
           <div
-            onClick={() => {
-              if (isSangeet && !showSangeet2) {
-                setShowSangeet2(true);
-              }
-            }}
-            className={`relative w-full h-full aspect-[3000/5400] max-h-full mx-auto overflow-hidden bg-[#f4ece1] [container-type:inline-size] ${isSangeet && !showSangeet2 ? 'cursor-pointer' : ''
-              }`}
+            className="relative w-full h-full aspect-[3000/5400] max-h-full mx-auto overflow-hidden bg-[#f4ece1] [container-type:inline-size]"
           >
-            <motion.img
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              src={currentBg}
-              alt={`${event.title} Celebration`}
-              className="w-full h-full object-fill pointer-events-none"
-              loading="eager"
-              decoding="async"
-            />
+            {isSangeet ? (
+              <SangeetVideoBackground />
+            ) : (
+              <motion.img
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                src={currentBg}
+                alt={`${event.title} Celebration`}
+                className="w-full h-full object-fill pointer-events-none"
+                loading="eager"
+                decoding="async"
+              />
+            )}
 
-            {/* Sangeet 1 Layer on top of Sangeet 2 — smoothly & slowly blends in on click */}
             {isSangeet && (
               <>
-                <motion.img
-                  src={sangeetBg1}
-                  alt="Milni & Sangeet Page 1"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: showSangeet2 ? 1 : 0 }}
-                  transition={{ duration: 2, ease: 'easeInOut' }}
-                  className="absolute inset-0 w-full h-full object-fill pointer-events-none"
-                  loading="eager"
-                  decoding="async"
-                />
-
-                {/* Golden Flash-Line Stars — each star relocates to a new spot on every blink */}
-                {(showSangeet2 || isStarsBoosted) && <SangeetTwinkleStars boosted={isStarsBoosted} />}
-
                 {/* Milni & Sangeet Typography Overlay */}
                 <div
                   className="absolute inset-x-0 z-30 flex flex-col items-center text-center px-4 pointer-events-none"
@@ -1113,44 +1096,6 @@ export default function EventDetailModal({ event, onClose }) {
                     6:30 PM Onwards
                   </motion.p>
                 </div>
-
-                {/* Minimal Pill-Shaped Twinkle Stars Indicator in Right Night Sky (boosts stars glow for 1.4s) */}
-                <button
-                  type="button"
-                  onPointerDown={(e) => e.stopPropagation()}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (!isStarsBoosted) setIsStarsBoosted(true);
-                  }}
-                  className={`absolute z-20 transition-opacity duration-200 ${
-                    isStarsBoosted
-                      ? 'opacity-0 pointer-events-none'
-                      : 'opacity-100 cursor-pointer pointer-events-auto'
-                  }`}
-                  style={{ right: '8%', top: '44%' }}
-                >
-                  <motion.span
-                    className="inline-flex items-center justify-center px-[11px] pt-[4.5px] pb-[2.5px] rounded-full border border-[#ffe46b]/85 bg-[#121c36]/95 font-cormorant-infant uppercase font-bold text-[#ffe46b] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
-                    style={{ fontSize: 'clamp(9px, 2.5cqi, 11px)' }}
-                  >
-                    Twinkle Stars
-                  </motion.span>
-                </button>
-
-                {/* Minimal Pill-Shaped Light the Night Indicator near Bottom-Right Candles (hides after click) */}
-                {!showSangeet2 && (
-                  <div
-                    className="absolute z-20 pointer-events-none"
-                    style={{ right: '6%', bottom: '15%' }}
-                  >
-                    <motion.span
-                      className="inline-flex items-center justify-center px-[11px] pt-[4.5px] pb-[2.5px] rounded-full border border-[#ffe46b]/85 bg-[#121c36]/95 font-cormorant-infant uppercase font-bold text-[#ffe46b] tracking-[0.1em] leading-none select-none shadow-sm whitespace-nowrap"
-                      style={{ fontSize: 'clamp(9px, 2.5cqi, 11px)' }}
-                    >
-                      Light the Night
-                    </motion.span>
-                  </div>
-                )}
               </>
             )}
 

@@ -174,7 +174,7 @@ export default function HomePage({ isVideoReady = true, isOpeningStarted = false
           animate={showContent ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.9, y: 10 }}
           transition={{ duration: 0.85, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
           className="object-contain drop-shadow-sm"
-          style={{ width: '9.2cqi', marginBottom: '1.2cqi' }}
+          style={{ width: '7.8cqi', marginBottom: '0.8cqi' }}
         />
 
         {/* Hindi Mantras */}
@@ -183,7 +183,7 @@ export default function HomePage({ isVideoReady = true, isOpeningStarted = false
           animate={showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
           transition={{ duration: 0.85, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="text-[#7d2125] font-medium tracking-wide"
-          style={{ fontSize: '2.75cqi', lineHeight: 1.32, marginBottom: '0.6cqi' }}
+          style={{ fontSize: '2.35cqi', lineHeight: 1.28, marginBottom: '0.4cqi' }}
         >
           <p>|| श्री गणेशाय नमः ||</p>
           <p>|| श्री मेहंदीपुर बालाजी ||</p>
@@ -198,7 +198,7 @@ export default function HomePage({ isVideoReady = true, isOpeningStarted = false
           animate={showContent ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.92, y: 12 }}
           transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="object-contain drop-shadow-sm"
-          style={{ width: '29.5cqi', marginBottom: '1.5cqi' }}
+          style={{ width: '24.5cqi', marginBottom: '1.1cqi' }}
         />
 
         {/* Invitation Text */}
@@ -207,7 +207,7 @@ export default function HomePage({ isVideoReady = true, isOpeningStarted = false
           animate={showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: 0.85, delay: 0.68, ease: [0.22, 1, 0.36, 1] }}
           className="font-cormorant-infant text-[#2c5530] font-semibold tracking-wide"
-          style={{ fontSize: '3.95cqi', lineHeight: 1.2, marginBottom: '5.2cqi' }}
+          style={{ fontSize: '3.35cqi', lineHeight: 1.2, marginBottom: '2.8cqi' }}
         >
           <p>With God’s blessings,</p>
           <p>we invite you to the wedding of</p>
@@ -222,19 +222,19 @@ export default function HomePage({ isVideoReady = true, isOpeningStarted = false
         >
           <span
             className="font-bickham font-normal pr-1"
-            style={{ fontSize: '10.8cqi' }}
+            style={{ fontSize: '9.0cqi' }}
           >
             Mohit
           </span>
           <span
             className="font-cormorant-infant italic font-medium px-1.5"
-            style={{ fontSize: '3.6cqi' }}
+            style={{ fontSize: '3.0cqi' }}
           >
             and
           </span>
           <span
             className="font-bickham font-normal pl-0.5"
-            style={{ fontSize: '10.8cqi' }}
+            style={{ fontSize: '9.0cqi' }}
           >
             Srishti
           </span>

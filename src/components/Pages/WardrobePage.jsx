@@ -107,9 +107,8 @@ export default function WardrobePage() {
         >
           <canvas
             ref={groomCanvasRef}
-            className={`w-full h-full block pointer-events-none ${
-              isPlaying && bothLoaded ? 'opacity-0' : 'opacity-100'
-            }`}
+            className={`w-full h-full block pointer-events-none ${isPlaying && bothLoaded ? 'opacity-0' : 'opacity-100'
+              }`}
           />
           {isPlaying && (
             <img
@@ -118,9 +117,8 @@ export default function WardrobePage() {
               src={`${groomGif}?play=${playKey}`}
               onLoad={() => setGroomLoaded(true)}
               alt="Mohit"
-              className={`absolute inset-0 w-full h-full object-contain pointer-events-none ${
-                bothLoaded ? 'opacity-100' : 'opacity-0'
-              }`}
+              className={`absolute inset-0 w-full h-full object-contain pointer-events-none ${bothLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
             />
           )}
         </div>
@@ -136,9 +134,8 @@ export default function WardrobePage() {
         >
           <canvas
             ref={brideCanvasRef}
-            className={`w-full h-full block pointer-events-none ${
-              isPlaying && bothLoaded ? 'opacity-0' : 'opacity-100'
-            }`}
+            className={`w-full h-full block pointer-events-none ${isPlaying && bothLoaded ? 'opacity-0' : 'opacity-100'
+              }`}
           />
           {isPlaying && (
             <img
@@ -147,9 +144,8 @@ export default function WardrobePage() {
               src={`${brideGif}?play=${playKey}`}
               onLoad={() => setBrideLoaded(true)}
               alt="Srishti"
-              className={`absolute inset-0 w-full h-full object-contain pointer-events-none ${
-                bothLoaded ? 'opacity-100' : 'opacity-0'
-              }`}
+              className={`absolute inset-0 w-full h-full object-contain pointer-events-none ${bothLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
             />
           )}
         </div>

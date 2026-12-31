@@ -19,8 +19,6 @@ import page6Bg from './assets/page 6.webp';
 import page7Bg from './assets/page 7.webp';
 import mayraEventBg from './assets/events/mayra.webp';
 import mayraFlowerTail from './assets/events/mayra flower tail.webp';
-import sangeetEventBg from './assets/events/sangeet 1.webp';
-import sangeetEventBg2 from './assets/events/sangeet 2.webp';
 import haldiEventBg from './assets/events/haldi.webp';
 import haldiBird from './assets/events/haldi bird.webp';
 import haldiTail1 from './assets/events/haldi flower tail 1.webp';
@@ -56,8 +54,6 @@ export default function App() {
       page7Bg,
       mayraEventBg,
       mayraFlowerTail,
-      sangeetEventBg,
-      sangeetEventBg2,
       haldiEventBg,
       haldiBird,
       haldiTail1,
