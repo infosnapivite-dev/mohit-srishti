@@ -19,6 +19,7 @@ import page6Bg from './assets/page 6.webp';
 import page7Bg from './assets/page 7.webp';
 import mayraEventBg from './assets/events/mayra.webp';
 import mayraFlowerTail from './assets/events/mayra flower tail.webp';
+import sangeetEventVideo from './assets/events/sangeet.mp4';
 import haldiEventBg from './assets/events/haldi.webp';
 import haldiBird from './assets/events/haldi bird.webp';
 import haldiTail1 from './assets/events/haldi flower tail 1.webp';
@@ -279,6 +280,18 @@ export default function App() {
 
           {/* Background Wedding Music */}
           <audio ref={audioRef} src={bgSong} loop preload="auto" />
+
+          {/* Silently preload Sangeet event video once envelope opens so it plays instantly */}
+          {isEnvelopeOpen && (
+            <video
+              src={sangeetEventVideo}
+              preload="auto"
+              muted
+              playsInline
+              aria-hidden="true"
+              className="absolute w-px h-px opacity-0 pointer-events-none"
+            />
+          )}
 
           {/* Top-Left Volume Toggle Button (Visible once envelope opening starts) */}
           <AnimatePresence>

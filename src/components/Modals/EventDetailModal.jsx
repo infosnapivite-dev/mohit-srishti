@@ -122,6 +122,7 @@ function SangeetVideoBackground() {
         muted
         loop={false}
         preload="auto"
+        onLoadedData={paintFrame}
         onSeeked={paintFrame}
         onEnded={handleEnded}
         className="absolute inset-0 w-full h-full object-fill pointer-events-none gpu-accelerated"
