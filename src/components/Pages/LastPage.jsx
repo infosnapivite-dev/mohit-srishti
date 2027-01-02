@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Instagram } from 'lucide-react';
 import lastPageBg from '../../assets/page 7.webp';
+import TravelModal from '../Modals/TravelModal';
 
 export default function LastPage() {
+  const [isTravelOpen, setIsTravelOpen] = useState(false);
+
   return (
     <section className="relative w-full aspect-[3000/5400] overflow-hidden select-none bg-[#f4ece1] [container-type:inline-size]">
       {/* Page 7 Background Artwork (RSVP & Plan Your Journey) */}
@@ -107,6 +110,7 @@ export default function LastPage() {
         {/* VIEW TRAVEL DETAILS Button */}
         <motion.button
           type="button"
+          onClick={() => setIsTravelOpen(true)}
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -181,6 +185,11 @@ export default function LastPage() {
           </span>
         </motion.a>
       </motion.div>
+
+      <TravelModal
+        isOpen={isTravelOpen}
+        onClose={() => setIsTravelOpen(false)}
+      />
     </section>
   );
 }
