@@ -250,17 +250,20 @@ export default function HomePage({ isVideoReady = true, isOpeningStarted = false
           className="absolute inset-x-0 z-20 flex justify-center pointer-events-none"
           style={{ bottom: 'calc(8% - 3px)' }}
         >
-          <div className="inline-flex flex-col items-center gap-0.5 drop-shadow-[0_1px_2px_rgba(244,236,225,0.9)]">
+          <div className="inline-flex flex-col items-center gap-0.5 px-4 py-1 bg-[radial-gradient(ellipse_at_50%_68%,rgba(250,244,234,0.85)_0%,rgba(250,244,234,0)_72%)]">
             <motion.span
               animate={{ y: [0, 3, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="inline-flex items-center justify-center"
+              className="inline-flex items-center justify-center drop-shadow-[0_1px_3px_rgba(255,250,242,0.95)]"
             >
-              <ChevronDown className="w-4 h-4 text-[#7d2125]" strokeWidth={2.2} />
+              <ChevronDown className="w-[18px] h-[18px] text-[#5c1216]" strokeWidth={2.6} />
             </motion.span>
             <span
-              className="font-cormorant-infant uppercase font-bold text-[#7d2125] tracking-[0.18em] leading-none"
-              style={{ fontSize: 'clamp(9.5px, 2.7cqi, 11.5px)' }}
+              className="font-cormorant-infant uppercase font-bold text-[#5c1216] tracking-[0.18em] leading-none"
+              style={{
+                fontSize: 'clamp(11px, 3cqi, 13px)',
+                textShadow: '0 0 8px rgba(255,250,242,0.98), 0 0 3px rgba(255,250,242,0.98)',
+              }}
             >
               Scroll
             </span>
