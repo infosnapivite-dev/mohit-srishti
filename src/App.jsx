@@ -28,6 +28,11 @@ import weddingEventBg from './assets/events/wedding.webp';
 import farewellEventBg from './assets/events/farewell.webp';
 import farewellLeftPlant from './assets/events/farewell left plant.webp';
 import farewellRightPlant from './assets/events/farewell right plant.webp';
+import wardrobePage1 from './assets/wardrobe/page-1.jpg.webp';
+import wardrobePage2 from './assets/wardrobe/page-2.jpg.webp';
+import wardrobePage3 from './assets/wardrobe/page-3.jpg.webp';
+import wardrobePage4 from './assets/wardrobe/page-4.jpg.webp';
+import wardrobePage5 from './assets/wardrobe/page-5.jpg.webp';
 import bgSong from './assets/Chaudhary - compressed 160kbps - trimmed 50s.mp3';
 import { preloadImages } from './utils/imagePreloader';
 import './styles/iphone-mockup.css';
@@ -63,6 +68,11 @@ export default function App() {
       farewellEventBg,
       farewellLeftPlant,
       farewellRightPlant,
+      wardrobePage1,
+      wardrobePage2,
+      wardrobePage3,
+      wardrobePage4,
+      wardrobePage5,
     ]);
     if (typeof document !== 'undefined' && document.fonts?.load) {
       document.fonts.load('1em Candlescript').catch(() => {});
